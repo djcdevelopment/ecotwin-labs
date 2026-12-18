@@ -6,9 +6,11 @@
       try { window.clarity('set', k, String(v)); } catch (_) {}
     }
   }
-  const page = location.pathname.includes('crisis')
-    ? 'crisis'
-    : (location.pathname.includes('cliff') ? 'cliffs' : 'trade');
+  const page = location.pathname.includes('cold-test')
+    ? 'cold_test'
+    : (location.pathname.includes('crisis')
+      ? 'crisis'
+      : (location.pathname.includes('cliff') ? 'cliffs' : 'trade'));
   tag('lab', page);
   document.addEventListener('click', (ev) => {
     const btn = ev.target && ev.target.closest ? ev.target.closest('button, a') : null;

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECOTWIN · BLIND COLD TEST · Composable Regime Workbench</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309111b'/%3E%3Cpolygon points='16,4 28,11 28,21 16,28 4,21 4,11' fill='none' stroke='%2338bdf8' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23f59e0b'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./labs.css" />
+  <link rel="stylesheet" href="./cold-test.css" />
+  <script type="text/javascript">
+    if (!/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "zv5i698x2a");
+    }
+  </script>
+</head>
+<body class="cold-test-body">
+  <!-- Top Bar: Brand, Back-Nav to Main 3 Labs, Case Selector, Live Telemetry -->
+  <header id="lab-top-bar" class="hud-surface">
+    <div class="brand-badge">
+      <span class="brand-dot amber" aria-hidden="true"></span>
+      <span class="brand-title">ECOTWIN</span>
+      <span class="brand-sep" aria-hidden="true">·</span>
+      <span class="brand-sub amber">COLD TEST</span>
+    </div>
+
+    <div class="bar-divider" aria-hidden="true"></div>
+
+    <nav id="lab-nav" class="pill-group" aria-label="EcoTwin Labs Navigation">
+      <a href="./index.html" class="pill-btn nav-link">Trade</a>
+      <a href="./crisis-lab.html" class="pill-btn nav-link">Crisis</a>
+      <a href="./cliff-lab.html" class="pill-btn nav-link">Cliffs</a>
+    </nav>
+
+    <div class="bar-divider" aria-hidden="true"></div>
+
+    <div id="case-tabs" class="pill-group" role="tablist" aria-label="Blind Cold-Test Cases">
+      <button type="button" id="tab-case-b" class="pill-btn tone-amber active" role="tab" data-case="B" aria-selected="true">B · Commodity</button>
+      <button type="button" id="tab-case-c" class="pill-btn tone-emerald" role="tab" data-case="C" aria-selected="false">C · Housing</button>
+      <button type="button" id="tab-case-a" class="pill-btn" role="tab" data-case="A" aria-selected="false">A · Social Ads</button>
+    </div>
+
+    <div id="ct-telemetry-pill" class="telemetry-pill" aria-live="polite">
+      <span class="telem-item">Trough <strong id="top-trough">--</strong></span>
+      <span class="telem-sep" aria-hidden="true">·</span>
+      <span class="telem-item">End <strong id="top-end">--</strong></span>
+      <span class="telem-sep" aria-hidden="true">·</span>
+      <span class="telem-item telem-delta">Δ <strong id="top-delta">0.0</strong></span>
+      <span class="telem-sep" aria-hidden="true">·</span>
+      <span id="top-cliff-badge" class="regime-pill ct-cliff-tripped">CLIFF TRIPPED</span>
+    </div>
+  </header>
+
+  <!-- Main Workbench Shell -->
+  <main id="lab-shell" class="ct-shell">
+    <!-- Left Column: Observed Cues, Composable Twin-LEGO Switchboard, 3 Causal Sliders, Live Cliff Meter -->
+    <aside id="lab-controls" class="hud-surface ct-controls" aria-label="Composable Twins and Tuning Controls">
+      <!-- 1. Domain Fit & Blind Input Cues -->
+      <section class="ctrl-section ct-cue-section">
+        <div class="section-header">
+          <span class="section-label">BLIND INPUT CUES</span>
+          <span id="ct-domain-badge" class="ct-domain-badge core">CORE PHYSICAL HIT</span>
+        </div>
+        <p id="ct-case-subtitle" class="ct-subtitle"></p>
+        <ul id="ct-cue-list" class="ct-cue-list"></ul>
+      </section>
+
+      <!-- 2. Composable Domain Twin Switchboard (Plug / Unplug Twins Live) -->
+      <section class="ctrl-section ct-twins-section">
+        <div class="section-header">
+          <span class="section-label">COMPOSED DOMAIN TWINS</span>
+          <span class="section-meta" id="ct-twins-active">4/4 ACTIVE</span>
+        </div>
+        <div class="ct-hint-line">Click any twin brick to unplug it and watch the ghost curve jump live.</div>
+        <div id="ct-twin-grid" class="ct-twin-grid" role="group" aria-label="Composable Domain Twins"></div>
+      </section>
+
+      <!-- 3. Three Causal Tuning Sliders + Instant Scenario Presets -->
+      <section class="ctrl-section ct-sliders-section">
+        <div class="section-header">
+          <span class="section-label">CAUSAL TUNING LEVERS (3)</span>
+          <button type="button" id="btn-reset-sealed" class="mini-btn ct-reset-btn">Snap to Sealed</button>
+        </div>
+        <div id="ct-slider-list" class="ct-slider-list"></div>
+        <div id="ct-preset-row" class="ct-preset-row" role="group" aria-label="Counterfactual Presets"></div>
+      </section>
+
+      <!-- 4. Live Nonlinear Cliff-Threshold Meter -->
+      <section class="ctrl-section ct-cliff-section">
+        <div class="section-header">
+          <span class="section-label">NONLINEAR CLIFF MONITOR</span>
+          <span id="ct-cliff-status" class="ct-cliff-tag tripped">TRIPPED</span>
+        </div>
+        <div class="ct-meter-meta">
+          <span id="ct-meter-label" class="ct-meter-name">Credit Health vs 0.42 Freeze Cliff</span>
+          <strong id="ct-meter-val" class="ct-meter-val">--</strong>
+        </div>
+        <div class="ct-meter-track" aria-hidden="true">
+          <div id="ct-meter-fill" class="ct-meter-fill"></div>
+          <div id="ct-meter-threshold" class="ct-meter-threshold"></div>
+        </div>
+        <div id="ct-meter-note" class="ct-meter-note"></div>
+      </section>
+    </aside>
+
+    <!-- Right Hero Stage: Single Split-Horizon Canvas + Fused Regime-Trigger Strip + Thesis Footer -->
+    <section id="lab-stage" class="hud-surface ct-stage" aria-label="Split-Horizon Blind Projection Stage">
+      <!-- Stage Top Legend & Historical Analog Toggle -->
+      <div class="ct-stage-head">
+        <div class="ct-stage-title-wrap">
+          <h1 id="ct-stage-title" class="ct-stage-title">Case B · Bulk Mined Commodity Spot Price</h1>
+          <div class="ct-legend-row" aria-label="Chart Legend">
+            <span class="ct-leg-item"><span class="ct-swatch observed"></span>Observed</span>
+            <span class="ct-leg-item"><span class="ct-swatch sealed"></span>Sealed Blind Call</span>
+            <span class="ct-leg-item"><span class="ct-swatch live"></span>Live Counterfactual</span>
+            <span id="ct-leg-analog" class="ct-leg-item ct-leg-analog hidden"><span class="ct-swatch analog"></span><span id="ct-leg-analog-text">Historical Analog</span></span>
+          </div>
+        </div>
+
+        <div class="ct-stage-actions">
+          <button type="button" id="btn-analog-toggle" class="pill-btn ct-analog-btn" aria-pressed="false">Overlay Historical Analog</button>
+          <a id="link-deep-lab" href="./crisis-lab.html" class="ct-deep-link">Inspect in Crisis Lab ↗</a>
+        </div>
+      </div>
+
+      <!-- Live Impact Delta Strip (Directly above Hero Chart) -->
+      <div class="ct-kpi-strip" aria-live="polite">
+        <div class="ct-kpi">
+          <span class="ct-kpi-label">OBSERVED PEAK</span>
+          <strong id="kpi-peak" class="ct-kpi-val">--</strong>
+        </div>
+        <div class="ct-kpi">
+          <span class="ct-kpi-label">SEALED TROUGH</span>
+          <strong id="kpi-sealed-trough" class="ct-kpi-val amber">--</strong>
+        </div>
+        <div class="ct-kpi">
+          <span class="ct-kpi-label">LIVE TROUGH</span>
+          <strong id="kpi-live-trough" class="ct-kpi-val cyan">--</strong>
+        </div>
+        <div class="ct-kpi">
+          <span class="ct-kpi-label">LIVE ENDPOINT</span>
+          <strong id="kpi-live-end" class="ct-kpi-val">--</strong>
+        </div>
+        <div class="ct-kpi ct-kpi-wide">
+          <span class="ct-kpi-label">COUNTERFACTUAL SHIFT</span>
+          <strong id="kpi-shift" class="ct-kpi-val emerald">Aligned with Sealed Call</strong>
+        </div>
+      </div>
+
+      <!-- Hero Split-Horizon Canvas Wrapper -->
+      <div id="ct-canvas-wrap" class="ct-canvas-wrap">
+        <canvas id="ct-hero-canvas" aria-label="Split-horizon projection chart"></canvas>
+        <div id="ct-hover-readout" class="ct-hover-readout hidden" aria-hidden="true"></div>
+      </div>
+
+      <!-- Fused Quarter-by-Quarter Regime-Trigger Strip -->
+      <div class="ct-regime-block">
+        <div id="ct-regime-strip" class="ct-regime-strip" role="group" aria-label="Quarter-by-quarter regime phases"></div>
+        <div id="ct-thesis-bar" class="ct-thesis-bar">
+          <span id="ct-thesis-tag" class="ct-thesis-tag">WHY WE PROJECT THIS</span>
+          <span id="ct-thesis-text" class="ct-thesis-text"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/coldTestApp.js"></script>
+  <script src="./js/publicTelemetry.js" defer></script>
+</body>
+</html>
