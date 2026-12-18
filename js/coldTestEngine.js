@@ -57,7 +57,18 @@ export const CASE_DEFS = {
     cutoffStep: 12,
     peakRef: 252.7,
     deepLinkHref: './crisis-lab.html',
-    deepLinkLabel: 'Inspect in Crisis Lab ↗',
+    deepLinkLabel: 'Crisis Lab ↗',
+    reveal: {
+      seriesLabel: 'Actual · Iron Ore (2010–18)',
+      shortScore: 'r 0.939 · Q24–28 crash exact',
+      postMortem: 'Hit: Q24–28 crash nearly exact (65.7 vs 66.8, r=0.939) · Miss: 2013 restock (210) & 2016–17 stimulus turn (121) — missing Reaction-Function brick.',
+      actuals: [
+        [13, 200.5], [14, 197.27], [15, 157.99], [16, 171.17], [17, 209.74], [18, 177.32],
+        [19, 187.79], [20, 190.74], [21, 170.3], [22, 145.16], [23, 129.58], [24, 105.76],
+        [25, 90.04], [26, 82.19], [27, 78.47], [28, 66.8], [29, 68.45], [30, 79.74],
+        [31, 82.88], [32, 100.16], [33, 121.11], [34, 89.5], [35, 99.24], [36, 92.47],
+      ],
+    },
     analog: {
       episodeId: 'global_food_crisis_2007_2009',
       channel: 'ironPriceRatio',
@@ -111,7 +122,19 @@ export const CASE_DEFS = {
     cutoffStep: 14,
     peakRef: 130.79,
     deepLinkHref: './index.html',
-    deepLinkLabel: 'Inspect 0.42 Cliff in Trade Lab ↗',
+    deepLinkLabel: 'Trade Lab ↗',
+    reveal: {
+      seriesLabel: 'Actual · US Housing (2006–16)',
+      shortScore: 'MAPE 3.8% · r 0.922 · 0% overlap',
+      postMortem: 'Hit: 3.8% MAPE across 26 quarters blind (r=0.922, 0% data overlap) · Miss: 2009–12 Fed + tax-credit plateau (~94.5) — missing Policy-Reaction brick.',
+      actuals: [
+        [15, 120.39], [16, 116.55], [17, 112.0], [18, 106.93], [19, 102.18], [20, 96.93],
+        [21, 94.11], [22, 94.11], [23, 94.38], [24, 94.93], [25, 94.05], [26, 94.35],
+        [27, 92.34], [28, 91.56], [29, 89.98], [30, 90.48], [31, 90.83], [32, 90.73],
+        [33, 91.55], [34, 93.89], [35, 95.76], [36, 97.87], [37, 100.34], [38, 102.94],
+        [39, 105.52], [40, 107.55],
+      ],
+    },
     analog: {
       episodeId: 'second_inflation_wave_1979_1982',
       channel: 'moraleProxy',
@@ -165,7 +188,19 @@ export const CASE_DEFS = {
     cutoffStep: 11,
     peakRef: 195.34,
     deepLinkHref: './index.html',
-    deepLinkLabel: 'Inspect Signal Lag in Trade Lab ↗',
+    deepLinkLabel: 'Trade Lab ↗',
+    reveal: {
+      seriesLabel: 'Actual · Meta + Snap (2019–25)',
+      shortScore: '17/17 (100%) dir · r 0.950',
+      postMortem: 'Hit: 17/17 (100%) exact direction out-of-domain (r=0.950) · Miss: 2023 AI targeting & efficiency snapback (400 vs 305) — missing Firm-Adaptation brick.',
+      actuals: [
+        [12, 227.11, 20.7], [13, 188.15, 7.5], [14, 194.4, -0.4], [15, 187.32, -4.1],
+        [16, 217.34, -4.3], [17, 192.46, 2.3], [18, 214.75, 10.5], [19, 229.48, 22.5],
+        [20, 269.35, 23.9], [21, 244.52, 27.1], [22, 261.78, 21.9], [23, 272.52, 18.8],
+        [24, 324.36, 20.4], [25, 283.67, 16.0], [26, 317.33, 21.2], [27, 342.58, 25.7],
+        [28, 400.13, 23.4],
+      ],
+    },
     analog: {
       episodeId: 'supply_chain_timber_shock_2020_2023',
       channel: 'grainPriceRatio',

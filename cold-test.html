@@ -118,14 +118,16 @@
           <div class="ct-legend-row" aria-label="Chart Legend">
             <span class="ct-leg-item"><span class="ct-swatch observed"></span>Observed</span>
             <span class="ct-leg-item"><span class="ct-swatch sealed"></span>Sealed Blind Call</span>
+            <span id="ct-leg-actual" class="ct-leg-item"><span class="ct-swatch actual"></span><span id="ct-leg-actual-text">Held-Out Actual</span></span>
             <span class="ct-leg-item"><span class="ct-swatch live"></span>Live Counterfactual</span>
             <span id="ct-leg-analog" class="ct-leg-item ct-leg-analog hidden"><span class="ct-swatch analog"></span><span id="ct-leg-analog-text">Historical Analog</span></span>
           </div>
         </div>
 
         <div class="ct-stage-actions">
-          <button type="button" id="btn-analog-toggle" class="pill-btn ct-analog-btn" aria-pressed="false">Overlay Historical Analog</button>
-          <a id="link-deep-lab" href="./crisis-lab.html" class="ct-deep-link">Inspect in Crisis Lab ↗</a>
+          <button type="button" id="btn-actuals-toggle" class="pill-btn ct-actuals-btn" aria-pressed="true">Reveal Actuals</button>
+          <button type="button" id="btn-analog-toggle" class="pill-btn ct-analog-btn" aria-pressed="false">Historical Analog</button>
+          <a id="link-deep-lab" href="./crisis-lab.html" class="ct-deep-link">Crisis Lab ↗</a>
         </div>
       </div>
 
@@ -148,8 +150,8 @@
           <strong id="kpi-live-end" class="ct-kpi-val">--</strong>
         </div>
         <div class="ct-kpi ct-kpi-wide">
-          <span class="ct-kpi-label">COUNTERFACTUAL SHIFT</span>
-          <strong id="kpi-shift" class="ct-kpi-val emerald">Aligned with Sealed Call</strong>
+          <span id="kpi-shift-label" class="ct-kpi-label">ROUND 1 BLIND SCORE</span>
+          <strong id="kpi-shift" class="ct-kpi-val emerald">Exact Sealed Baseline</strong>
         </div>
       </div>
 

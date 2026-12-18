@@ -25,6 +25,7 @@ class ColdTestApp {
   constructor(runtime) {
     this.rt = runtime;
     this.activeCase = 'B'; // Lands on Case B (Bulk Mined Commodity — sharpest core hit)
+    this.showActuals = true; // Round 1 unsealed: show honest hits & rebound misses by default
     this.showAnalog = false;
     this.activePhaseIdx = -1;
     this.hoverStep = null;
@@ -57,6 +58,7 @@ class ColdTestApp {
       selectCase: (id) => this.selectCase(id, true),
       toggleTwin: (twinId) => this.toggleTwin(twinId),
       applyPreset: (presetId) => this.applyPreset(presetId),
+      toggleActuals: (on) => this.setActuals(on),
       toggleAnalog: (on) => this.setAnalog(on),
       resetSealed: () => this.resetActiveCase(),
       getSnapshot: () => ({
@@ -64,6 +66,7 @@ class ColdTestApp {
         sealed: this.rt.sealed[this.activeCase].summary,
         live: this.results[this.activeCase].summary,
         cliff: this.results[this.activeCase].cliff,
+        showActuals: this.showActuals,
         showAnalog: this.showAnalog,
       }),
     };
@@ -96,8 +99,11 @@ class ColdTestApp {
       meterNote: document.getElementById('ct-meter-note'),
 
       stageTitle: document.getElementById('ct-stage-title'),
+      legActual: document.getElementById('ct-leg-actual'),
+      legActualText: document.getElementById('ct-leg-actual-text'),
       legAnalog: document.getElementById('ct-leg-analog'),
       legAnalogText: document.getElementById('ct-leg-analog-text'),
+      btnActuals: document.getElementById('btn-actuals-toggle'),
       btnAnalog: document.getElementById('btn-analog-toggle'),
       deepLink: document.getElementById('link-deep-lab'),
 
@@ -105,6 +111,7 @@ class ColdTestApp {
       kpiSealedTrough: document.getElementById('kpi-sealed-trough'),
       kpiLiveTrough: document.getElementById('kpi-live-trough'),
       kpiLiveEnd: document.getElementById('kpi-live-end'),
+      kpiShiftLabel: document.getElementById('kpi-shift-label'),
       kpiShift: document.getElementById('kpi-shift'),
 
       canvasWrap: document.getElementById('ct-canvas-wrap'),
@@ -129,6 +136,7 @@ class ColdTestApp {
     }
 
     this.dom.btnReset.addEventListener('click', () => this.resetActiveCase());
+    this.dom.btnActuals.addEventListener('click', () => this.setActuals(!this.showActuals));
     this.dom.btnAnalog.addEventListener('click', () => this.setAnalog(!this.showAnalog));
 
     this.dom.canvas.addEventListener('mousemove', (ev) => this._onCanvasMove(ev));
@@ -172,6 +180,15 @@ class ColdTestApp {
     this.activePhaseIdx = -1;
     emitClarity('cold_test_reset', this.activeCase);
     this._rebuildLeftControls();
+    this._recomputeAndRender();
+  }
+
+  setActuals(enabled) {
+    this.showActuals = Boolean(enabled);
+    this.dom.btnActuals.setAttribute('aria-pressed', this.showActuals ? 'true' : 'false');
+    this.dom.legActual.classList.toggle('hidden', !this.showActuals);
+    emitClarity('cold_test_actuals', `${this.activeCase}:${this.showActuals ? 1 : 0}`);
+    this._updateThesisBar();
     this._recomputeAndRender();
   }
 
@@ -301,6 +318,9 @@ class ColdTestApp {
     this.dom.stageTitle.textContent = def.title;
     this.dom.deepLink.href = def.deepLinkHref;
     this.dom.deepLink.textContent = def.deepLinkLabel;
+    this.dom.legActualText.textContent = def.reveal ? def.reveal.seriesLabel : 'Held-Out Actual';
+    this.dom.legActual.classList.toggle('hidden', !this.showActuals);
+    this.dom.btnActuals.setAttribute('aria-pressed', this.showActuals ? 'true' : 'false');
     this.dom.legAnalogText.textContent = analog ? analog.shortLabel : 'Historical Analog';
     this.dom.legAnalog.classList.toggle('hidden', !this.showAnalog);
     this.dom.btnAnalog.setAttribute('aria-pressed', this.showAnalog ? 'true' : 'false');
@@ -374,6 +394,9 @@ class ColdTestApp {
       const ph = def.phases[this.activePhaseIdx];
       this.dom.thesisTag.textContent = `Q${ph.start}–Q${ph.end} · ${ph.label.toUpperCase()}`;
       this.dom.thesisText.textContent = ph.thesis;
+    } else if (this.showActuals && def.reveal) {
+      this.dom.thesisTag.textContent = 'ROUND 1 REVEAL';
+      this.dom.thesisText.textContent = def.reveal.postMortem;
     } else {
       this.dom.thesisTag.textContent = 'WHY WE PROJECT THIS';
       this.dom.thesisText.textContent = def.defaultThesis;
@@ -422,11 +445,18 @@ class ColdTestApp {
     this.dom.kpiLiveEnd.textContent = `${liveS.endVal.toFixed(1)} @ Q${liveS.endStep}`;
 
     if (!isModified) {
-      this.dom.kpiShift.textContent = 'Exact Sealed Baseline';
+      if (this.showActuals && def.reveal) {
+        this.dom.kpiShiftLabel.textContent = 'ROUND 1 BLIND SCORE';
+        this.dom.kpiShift.textContent = def.reveal.shortScore;
+      } else {
+        this.dom.kpiShiftLabel.textContent = 'COUNTERFACTUAL SHIFT';
+        this.dom.kpiShift.textContent = 'Exact Sealed Baseline';
+      }
       this.dom.kpiShift.className = 'ct-kpi-val emerald';
     } else {
       const signT = dTrough >= 0 ? '+' : '';
       const signE = dEnd >= 0 ? '+' : '';
+      this.dom.kpiShiftLabel.textContent = 'COUNTERFACTUAL SHIFT';
       this.dom.kpiShift.textContent = `Trough ${signT}${dTrough.toFixed(1)} · End ${signE}${dEnd.toFixed(1)}`;
       this.dom.kpiShift.className = `ct-kpi-val ${dTrough >= 0 ? 'emerald' : 'rose'}`;
     }
@@ -487,9 +517,17 @@ class ColdTestApp {
       if (!sPt || !lPt) return;
       const diff = lPt.index - sPt.index;
       box.appendChild(el('span', '', `Q${step}`));
-      box.appendChild(el('span', '', `Sealed ${sPt.index.toFixed(1)}`));
-      box.appendChild(el('strong', '', `Live ${lPt.index.toFixed(1)}`));
-      box.appendChild(el('span', '', `(${diff >= 0 ? '+' : ''}${diff.toFixed(1)})`));
+      if (this.showActuals && def.reveal && def.reveal.actuals[idx]) {
+        const aVal = def.reveal.actuals[idx][1];
+        const errPct = ((sPt.index - aVal) / aVal) * 100;
+        box.appendChild(el('strong', '', `Actual ${aVal.toFixed(1)}`));
+        box.appendChild(el('span', '', `Blind ${sPt.index.toFixed(1)} (${errPct >= 0 ? '+' : ''}${errPct.toFixed(1)}%)`));
+      } else {
+        box.appendChild(el('span', '', `Sealed ${sPt.index.toFixed(1)}`));
+      }
+      if (Math.abs(diff) > 0.05 || !this.showActuals) {
+        box.appendChild(el('strong', '', `Live ${lPt.index.toFixed(1)}`));
+      }
       if (lPt.yoyPct !== undefined) {
         box.appendChild(el('span', '', `YoY ${lPt.yoyPct >= 0 ? '+' : ''}${lPt.yoyPct}%`));
       }
@@ -528,6 +566,9 @@ class ColdTestApp {
     for (const r of def.observed) consider(r[1]);
     for (const p of sealed.forecast) consider(p.index);
     for (const p of live.forecast) consider(p.index);
+    if (this.showActuals && def.reveal) {
+      for (const a of def.reveal.actuals) consider(a[1]);
+    }
     if (this.showAnalog && analog) {
       for (const p of analog.points) consider(p.index);
     }
@@ -677,6 +718,30 @@ class ColdTestApp {
     ctx.stroke();
     ctx.restore();
 
+    // 9b. Held-Out Actuals Curve (Emerald solid + crisp ring dots when Reveal Actuals is ON)
+    if (this.showActuals && def.reveal && def.reveal.actuals.length > 0) {
+      ctx.save();
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 2.4;
+      ctx.shadowColor = 'rgba(52, 211, 153, 0.45)';
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.moveTo(xOf(lastObs[0]), yOf(lastObs[1]));
+      for (const a of def.reveal.actuals) ctx.lineTo(xOf(a[0]), yOf(a[1]));
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      for (const a of def.reveal.actuals) {
+        ctx.fillStyle = '#060b14';
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(xOf(a[0]), yOf(a[1]), 2.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     // 10. Observed Input Curve (Crisp Solid White + dots)
     ctx.save();
     ctx.strokeStyle = '#f8fafc';
@@ -739,11 +804,19 @@ class ColdTestApp {
     const liveS = live.summary;
     const diverged = Math.abs(liveS.troughVal - sealS.troughVal) > 1.2 || liveS.troughStep !== sealS.troughStep;
     const liveIsHigher = liveS.troughVal >= sealS.troughVal;
-    drawPin(sealS.troughStep, sealS.troughVal, '#fbbf24', `Sealed ${sealS.troughVal.toFixed(1)} (Q${sealS.troughStep})`, diverged ? !liveIsHigher : true);
+    drawPin(sealS.troughStep, sealS.troughVal, '#fbbf24', `Blind ${sealS.troughVal.toFixed(1)} (Q${sealS.troughStep})`, diverged ? !liveIsHigher : false);
     if (diverged) {
       drawPin(liveS.troughStep, liveS.troughVal, '#38bdf8', `Live ${liveS.troughVal.toFixed(1)} (Q${liveS.troughStep})`, liveIsHigher);
     }
-    if (liveS.endStep - liveS.troughStep >= 3) {
+    if (this.showActuals && def.reveal && def.reveal.actuals.length > 0) {
+      const lastAct = def.reveal.actuals[def.reveal.actuals.length - 1];
+      const actHigherThanEnd = lastAct[1] >= liveS.endVal;
+      drawPin(lastAct[0], lastAct[1], '#34d399', `Actual ${lastAct[1].toFixed(1)}`, actHigherThanEnd);
+      if (liveS.endStep - liveS.troughStep >= 3 && Math.abs(lastAct[1] - liveS.endVal) > 6) {
+        const endPrefix = diverged ? 'Live' : 'Blind';
+        drawPin(liveS.endStep, liveS.endVal, '#38bdf8', `${endPrefix} ${liveS.endVal.toFixed(1)}`, !actHigherThanEnd);
+      }
+    } else if (liveS.endStep - liveS.troughStep >= 3) {
       drawPin(liveS.endStep, liveS.endVal, '#38bdf8', `End ${liveS.endVal.toFixed(1)}`, true);
     }
 
