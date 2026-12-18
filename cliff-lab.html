@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECOTWIN · CLIFF LAB · Terrain Friction, Trade Gravity &amp; Stability Cliffs</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309111b'/%3E%3Cpolygon points='16,4 28,11 28,21 16,28 4,21 4,11' fill='none' stroke='%23f59e0b' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23f43f5e'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./labs.css" />
+  <script type="text/javascript">
+    if (!/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "zv5i698x2a");
+    }
+  </script>
+</head>
+<body>
+  <!-- Top Navigation & Live Stability Regime / ETW2 Telemetry Bar -->
+  <header id="lab-top-bar" class="hud-surface">
+    <div class="brand-badge">
+      <span class="brand-dot amber" aria-hidden="true"></span>
+      <span class="brand-title">ECOTWIN</span>
+      <span class="brand-sep" aria-hidden="true">·</span>
+      <span class="brand-sub amber">CLIFF LAB</span>
+    </div>
+
+    <div class="bar-divider" aria-hidden="true"></div>
+
+    <nav id="lab-nav" class="pill-group" aria-label="EcoTwin Labs Navigation">
+      <a href="./index.html" class="pill-btn nav-link">Trade</a>
+      <a href="./crisis-lab.html" class="pill-btn nav-link">Crisis</a>
+      <a href="./cliff-lab.html" class="pill-btn nav-link active" aria-current="page">Cliffs</a>
+    </nav>
+
+    <div id="cliff-telemetry-pill" class="telemetry-pill" aria-live="polite">
+      <span class="telem-item">Collapse <strong id="top-collapse-pct">--%</strong></span>
+      <span class="telem-sep" aria-hidden="true">·</span>
+      <span id="top-regime-pill" class="regime-pill band-0">RESILIENT</span>
+      <span class="telem-sep" aria-hidden="true">·</span>
+      <span class="telem-item telem-hash">ETW2 <strong id="top-etw2">--------</strong></span>
+    </div>
+  </header>
+
+  <!-- Main Workbench Shell -->
+  <main id="lab-shell">
+    <!-- Left Compact Control Panel -->
+    <aside id="lab-controls" class="hud-surface" aria-label="Terrain Friction and Phase-Cliff Controls">
+      <!-- Archetype & Monetary Regime -->
+      <section class="ctrl-section">
+        <div class="section-header">
+          <span class="section-label">ARCHETYPE (5) &amp; MONETARY (3)</span>
+          <span class="section-meta" id="ctrl-slice-tag">s=1</span>
+        </div>
+        <div id="arch-group" class="arch-grid" role="group" aria-label="Economic Archetype">
+          <button type="button" class="seg-btn emerald active" data-arch="0" aria-pressed="true">Nordic Fjord</button>
+          <button type="button" class="seg-btn emerald" data-arch="1" aria-pressed="false">River Breadbasket</button>
+          <button type="button" class="seg-btn emerald" data-arch="2" aria-pressed="false">Highland Ore</button>
+          <button type="button" class="seg-btn emerald" data-arch="3" aria-pressed="false">Wartime Siege</button>
+          <button type="button" class="seg-btn emerald" data-arch="4" aria-pressed="false">Mercantile Crossroads</button>
+        </div>
+        <div id="monetary-group" class="seg-row seg-row-3" role="group" aria-label="Monetary Regime">
+          <button type="button" class="seg-btn" data-monetary="0" aria-pressed="false">Barter</button>
+          <button type="button" class="seg-btn active" data-monetary="1" aria-pressed="true">Silver</button>
+          <button type="button" class="seg-btn rose" data-monetary="2" aria-pressed="false">Credit</button>
+        </div>
+      </section>
+
+      <!-- Transport Mode & Weather Regime -->
+      <section class="ctrl-section">
+        <div class="section-header">
+          <span class="section-label">ETLG0001 TRANSPORT &amp; WEATHER</span>
+          <button type="button" id="btn-arch-terrain" class="mini-btn" title="Set slope & elevation to active archetype anchor">Archetype Grade</button>
+        </div>
+        <div id="transport-group" class="seg-row seg-row-3" role="group" aria-label="Transport Mode">
+          <button type="button" class="seg-btn amber active" data-mode="0" aria-pressed="true">Wagon</button>
+          <button type="button" class="seg-btn emerald" data-mode="1" aria-pressed="false">PackTrain</button>
+          <button type="button" class="seg-btn" data-mode="2" aria-pressed="false">RiverBarge</button>
+        </div>
+        <div id="weather-group" class="seg-row seg-row-4" role="group" aria-label="Weather Regime">
+          <button type="button" class="seg-btn active" data-weather="0" aria-pressed="true">Dry</button>
+          <button type="button" class="seg-btn amber" data-weather="1" aria-pressed="false">RainMud</button>
+          <button type="button" class="seg-btn" data-weather="2" aria-pressed="false">Snow</button>
+          <button type="button" class="seg-btn rose" data-weather="3" aria-pressed="false">Flood</button>
+        </div>
+      </section>
+
+      <!-- Live Phase & Terrain Scrubbers -->
+      <section class="ctrl-section">
+        <div class="section-header">
+          <span class="section-label">LIVE PHASE &amp; TERRAIN SCRUBBERS</span>
+          <span class="section-meta" id="ctrl-probe-coord">0.52, 0.44</span>
+        </div>
+        <div class="slider-list">
+          <label class="slider-row" for="slider-intensity">
+            <span class="slider-name">Shock Intens.</span>
+            <input type="range" id="slider-intensity" class="amber" min="0" max="1" step="0.01" value="0.52" />
+            <span class="slider-val" id="val-intensity">0.52</span>
+          </label>
+          <label class="slider-row" for="slider-compound">
+            <span class="slider-name">Compound</span>
+            <input type="range" id="slider-compound" class="rose" min="0" max="1" step="0.01" value="0.44" />
+            <span class="slider-val" id="val-compound">0.44</span>
+          </label>
+          <label class="slider-row" for="slider-slope">
+            <span class="slider-name">Slope Grade</span>
+            <input type="range" id="slider-slope" min="0" max="35" step="0.5" value="12.0" />
+            <span class="slider-val" id="val-slope">12.0°</span>
+          </label>
+          <label class="slider-row" for="slider-elev">
+            <span class="slider-name">Elevation</span>
+            <input type="range" id="slider-elev" class="cyan" min="0" max="3000" step="25" value="350" />
+            <span class="slider-val" id="val-elev">350 m</span>
+          </label>
+          <label class="slider-row" for="slider-crater">
+            <span class="slider-name">Crater Sev.</span>
+            <input type="range" id="slider-crater" class="rose" min="0" max="1" step="0.01" value="0.55" />
+            <span class="slider-val" id="val-crater">0.55</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Live Logistics & Stability Readout -->
+      <section class="ctrl-section">
+        <div class="section-header">
+          <span class="section-label">LIVE LOGISTICS &amp; CLIFF READOUT</span>
+          <span class="section-meta" id="ctrl-etw2-short">ETW2 --------</span>
+        </div>
+        <div class="readout-strip" aria-live="polite">
+          <div class="readout-line">
+            <span>Terrain × Crater Speed</span>
+            <strong id="readout-speed" class="emerald">--×</strong>
+          </div>
+          <div class="readout-line">
+            <span>Crater Detour / Attrition</span>
+            <strong id="readout-crater" class="amber">--× / --%</strong>
+          </div>
+          <div class="readout-line">
+            <span>Chokepoint Collapse</span>
+            <strong id="readout-chokepoint" class="rose">--%</strong>
+          </div>
+          <div class="readout-line">
+            <span>Cliff Sev / Band</span>
+            <strong id="readout-cliff" class="cyan">-- · --</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inline Offline Snapshot Export -->
+      <section class="ctrl-section">
+        <button type="button" id="btn-export-cliff" class="btn btn-export">Export CliffSnapshot.v1</button>
+        <div id="export-status" class="export-status" aria-live="polite">Ready · Offline CliffSnapshot.v1 JSON</div>
+      </section>
+    </aside>
+
+    <!-- Main Visualization Stage (3 Panels: Phase Heatmap, Logistics Curves, Rollout + Trade Gravity) -->
+    <section id="lab-stage" class="stage-cliff" aria-label="Terrain Friction, Trade Gravity and Stability Phase-Cliff Stage">
+      <!-- Top Row: Panel A (Hero 32x32 Inferno Heatmap) + Panel B (ETLG0001 Speed vs Slope & Crater Gauge) -->
+      <div class="stage-row-split">
+        <!-- Panel A (Left-Top, Hero) -->
+        <article class="chart-card hud-surface">
+          <div class="chart-header">
+            <div class="chart-title-wrap">
+              <span class="chart-title">PHASE-CLIFF · 32×32</span>
+              <span class="chart-sub" id="panelA-sub">Drag probe</span>
+            </div>
+            <span class="chart-sub" id="panelA-kpi">Collapse --% · Hoard --%</span>
+          </div>
+          <div class="canvas-wrap interactive">
+            <canvas id="canvas-cliff-map" aria-label="Interactive 32x32 Inferno Stability Phase-Cliff Heatmap"></canvas>
+          </div>
+        </article>
+
+        <!-- Panel B (Right-Top) -->
+        <article class="chart-card hud-surface">
+          <div class="chart-header">
+            <div class="chart-title-wrap">
+              <span class="chart-title">SPEED &amp; CRATER DETOUR</span>
+              <span class="chart-sub" id="panelB-sub">Dry · 350 m</span>
+            </div>
+            <div class="chart-legend">
+              <span class="leg-item"><span class="leg-swatch" style="background:#f59e0b"></span>Wagon</span>
+              <span class="leg-item"><span class="leg-swatch" style="background:#34d399"></span>Pack</span>
+              <span class="leg-item"><span class="leg-swatch" style="background:#38bdf8"></span>Barge</span>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="canvas-logistics" aria-label="Anisotropic Speed vs Slope and Crater Detour Gauge"></canvas>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom Row (Panel C): Live 30-Step Probe Rollout + 5-Hub Trade-Gravity Flow Network -->
+      <div class="stage-row-split">
+        <!-- Panel C1 (Bottom-Left) -->
+        <article class="chart-card hud-surface">
+          <div class="chart-header">
+            <div class="chart-title-wrap">
+              <span class="chart-title">30-STEP ROLLOUT</span>
+              <span class="chart-sub" id="panelC1-sub">Grain --× · Rat --× · Mor --%</span>
+            </div>
+            <div class="chart-legend">
+              <span class="leg-item"><span class="leg-swatch" style="background:#f59e0b"></span>Grain</span>
+              <span class="leg-item"><span class="leg-swatch" style="background:#f43f5e"></span>Rations</span>
+              <span class="leg-item"><span class="leg-swatch" style="background:#34d399"></span>Morale</span>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="canvas-rollout" aria-label="Live 30-Step ETSC0001 Trajectory from Probed Phase Point"></canvas>
+          </div>
+        </article>
+
+        <!-- Panel C2 (Bottom-Right) -->
+        <article class="chart-card hud-surface">
+          <div class="chart-header">
+            <div class="chart-title-wrap">
+              <span class="chart-title">5-HUB TRADE GRAVITY</span>
+              <span class="chart-sub" id="panelC2-sub">Flow --</span>
+            </div>
+            <span class="chart-sub" id="panelC2-eff">Eff --</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="canvas-gravity" aria-label="Five Hub Trade-Gravity Flow Network Diagram"></canvas>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/cliffLabApp.js"></script>
+  <script src="./js/publicTelemetry.js" defer></script>
+</body>
+</html>

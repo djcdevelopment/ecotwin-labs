@@ -1,0 +1,597 @@
+{
+  "schema": "EcoTwin.InfoRumorLagEras.v1",
+  "generatedUtc": "2026-12-17T06:22:59.332185+00:00",
+  "licenseSpdx": "CC-BY-4.0 / Public-Domain-USGov",
+  "eras": [
+    {
+      "eraIndex": 0,
+      "era": "FrontierPreIndustrial",
+      "medium": "Foot/Horse Courier & Optical Beacon Smoke",
+      "propagationSpeedKmPerDay": 65,
+      "speedRangeKmPerDay": [
+        35,
+        110
+      ],
+      "baseHopLagTicks": 14.5,
+      "signalTowerLagCollapseFrac": 0.86,
+      "arbitrageSpreadBonusMax": 1.35,
+      "flashCrashCouplingMult": 1.05,
+      "historicalAnchor": "Pre-industrial foot messenger & mounted post-rider relay (35-110 km/day)",
+      "effectiveHopLagAtFullTowerTicks": 2.03
+    },
+    {
+      "eraIndex": 1,
+      "era": "RoadCanalSail",
+      "medium": "Packet Sail, Stagecoach & Chappe Semaphore Line",
+      "propagationSpeedKmPerDay": 220,
+      "speedRangeKmPerDay": [
+        160,
+        280
+      ],
+      "baseHopLagTicks": 8.2,
+      "signalTowerLagCollapseFrac": 0.88,
+      "arbitrageSpreadBonusMax": 0.95,
+      "flashCrashCouplingMult": 1.28,
+      "historicalAnchor": "Turnpike mail coach, packet ship & optical semaphore trunk (160-280 km/day)",
+      "effectiveHopLagAtFullTowerTicks": 0.984
+    },
+    {
+      "eraIndex": 2,
+      "era": "EarlyRailSteam",
+      "medium": "Rail Dispatch & Electric Telegraph Wire",
+      "propagationSpeedKmPerDay": 4800,
+      "speedRangeKmPerDay": [
+        1800,
+        12000
+      ],
+      "baseHopLagTicks": 2.6,
+      "signalTowerLagCollapseFrac": 0.9,
+      "arbitrageSpreadBonusMax": 0.48,
+      "flashCrashCouplingMult": 1.85,
+      "historicalAnchor": "Co-deployed railway + Morse telegraph & early fixed telephone (1,800-12,000 km/day)",
+      "effectiveHopLagAtFullTowerTicks": 0.26
+    },
+    {
+      "eraIndex": 3,
+      "era": "ModernIntermodal",
+      "medium": "Fiber Optic, Cellular Radio & Digital Telemetry",
+      "propagationSpeedKmPerDay": 250000,
+      "speedRangeKmPerDay": [
+        120000,
+        500000
+      ],
+      "baseHopLagTicks": 0.65,
+      "signalTowerLagCollapseFrac": 0.92,
+      "arbitrageSpreadBonusMax": 0.18,
+      "flashCrashCouplingMult": 2.45,
+      "historicalAnchor": "Global internet, cellular & sub-second automated market feeds",
+      "effectiveHopLagAtFullTowerTicks": 0.15
+    }
+  ],
+  "signalTowerContract": {
+    "signalTowerCoverageRange": [
+      0,
+      1
+    ],
+    "minLagTicksAtFullTower": 0.15,
+    "maxLagTicksFrontier": 15,
+    "flashCrashAccelerationThreshold": 0.65,
+    "crossTwinNote": "EcoTwin Signal-Tower informational propagation contract"
+  },
+  "empiricalDiffusionSeries": {
+    "fixedTelephonePer100": {
+      "rowCount": 12604,
+      "entityCount": 226,
+      "countriesWithGe8Years": 225,
+      "minYear": 1960,
+      "maxYear": 2025,
+      "latestWorldValue": 9.9,
+      "latestWorldYear": 2025,
+      "worldAdoptionMilestones": {
+        "pct1": 1966,
+        "pct5": 1966,
+        "pct10": 1991,
+        "pct15": 2000,
+        "pct20": null
+      },
+      "unitedStatesAdoptionMilestones": {
+        "pct1": 1960,
+        "pct5": 1960,
+        "pct10": 1960,
+        "pct15": 1960,
+        "pct20": 1960
+      },
+      "doublingTimeYearsMedian5To20": 7.5,
+      "doublingTimeYearsIqr": [
+        5,
+        9.5
+      ],
+      "doublingSampleCountries": 103,
+      "midTransitionCrossCountryIqr": 30.093,
+      "worldCurveSample": [
+        [
+          1966,
+          5.153
+        ],
+        [
+          1968,
+          5.067
+        ],
+        [
+          1971,
+          6.082
+        ],
+        [
+          1973,
+          5.969
+        ],
+        [
+          1975,
+          6.017
+        ],
+        [
+          1977,
+          6.533
+        ],
+        [
+          1979,
+          7.158
+        ],
+        [
+          1981,
+          7.689
+        ],
+        [
+          1983,
+          7.912
+        ],
+        [
+          1985,
+          8.356
+        ],
+        [
+          1987,
+          8.799
+        ],
+        [
+          1989,
+          9.422
+        ],
+        [
+          1991,
+          10.098
+        ],
+        [
+          1993,
+          10.845
+        ],
+        [
+          1995,
+          12.024
+        ],
+        [
+          1997,
+          13.456
+        ],
+        [
+          1999,
+          14.957
+        ],
+        [
+          2001,
+          16.659
+        ],
+        [
+          2003,
+          17.829
+        ],
+        [
+          2005,
+          19.1
+        ],
+        [
+          2007,
+          18.8
+        ],
+        [
+          2009,
+          18.4
+        ],
+        [
+          2011,
+          17.2
+        ],
+        [
+          2013,
+          16
+        ],
+        [
+          2015,
+          14.1
+        ],
+        [
+          2017,
+          13
+        ],
+        [
+          2019,
+          11.9
+        ],
+        [
+          2021,
+          11.2
+        ],
+        [
+          2023,
+          10.6
+        ],
+        [
+          2025,
+          9.9
+        ]
+      ]
+    },
+    "internetUserPct": {
+      "rowCount": 6659,
+      "entityCount": 231,
+      "countriesWithGe8Years": 225,
+      "minYear": 1990,
+      "maxYear": 2025,
+      "latestWorldValue": 73.6,
+      "latestWorldYear": 2025,
+      "worldAdoptionMilestones": {
+        "pct1": 2005,
+        "pct5": 2005,
+        "pct10": 2005,
+        "pct25": 2009,
+        "pct50": 2019
+      },
+      "unitedStatesAdoptionMilestones": {
+        "pct1": 1991,
+        "pct5": 1995,
+        "pct10": 1996,
+        "pct25": 1998,
+        "pct50": 2002
+      },
+      "doublingTimeYearsMedian5To20": 2.5,
+      "doublingTimeYearsIqr": [
+        1.5,
+        3.5
+      ],
+      "doublingSampleCountries": 199,
+      "midTransitionCrossCountryIqr": 45.667,
+      "worldCurveSample": [
+        [
+          2005,
+          15.6
+        ],
+        [
+          2006,
+          17.2
+        ],
+        [
+          2007,
+          20.2
+        ],
+        [
+          2008,
+          22.8
+        ],
+        [
+          2009,
+          25.3
+        ],
+        [
+          2010,
+          28.4
+        ],
+        [
+          2011,
+          30.9
+        ],
+        [
+          2012,
+          33.3
+        ],
+        [
+          2013,
+          35.3
+        ],
+        [
+          2014,
+          37.4
+        ],
+        [
+          2015,
+          39.9
+        ],
+        [
+          2016,
+          43.6
+        ],
+        [
+          2017,
+          46.3
+        ],
+        [
+          2018,
+          49.4
+        ],
+        [
+          2019,
+          53.9
+        ],
+        [
+          2020,
+          60.1
+        ],
+        [
+          2021,
+          63.8
+        ],
+        [
+          2022,
+          67
+        ],
+        [
+          2023,
+          69.2
+        ],
+        [
+          2024,
+          71.2
+        ],
+        [
+          2025,
+          73.6
+        ]
+      ]
+    },
+    "mobileCellularPer100": {
+      "rowCount": 9521,
+      "entityCount": 227,
+      "countriesWithGe8Years": 225,
+      "minYear": 1980,
+      "maxYear": 2025,
+      "latestWorldValue": 111.5,
+      "latestWorldYear": 2025,
+      "worldAdoptionMilestones": {
+        "pct1": 1995,
+        "pct5": 1998,
+        "pct10": 2005,
+        "pct25": 2005,
+        "pct50": 2007
+      },
+      "unitedStatesAdoptionMilestones": {
+        "pct1": 1989,
+        "pct5": 1993,
+        "pct10": 1995,
+        "pct25": 1998,
+        "pct50": 2003
+      },
+      "doublingTimeYearsMedian5To20": 1.5,
+      "doublingTimeYearsIqr": [
+        1,
+        2
+      ],
+      "doublingSampleCountries": 213,
+      "midTransitionCrossCountryIqr": 54.25,
+      "worldCurveSample": [
+        [
+          1980,
+          0.001
+        ],
+        [
+          1981,
+          0.001
+        ],
+        [
+          1982,
+          0.002
+        ],
+        [
+          1983,
+          0.003
+        ],
+        [
+          1984,
+          0.007
+        ],
+        [
+          1985,
+          0.016
+        ],
+        [
+          1986,
+          0.03
+        ],
+        [
+          1987,
+          0.051
+        ],
+        [
+          1988,
+          0.085
+        ],
+        [
+          1989,
+          0.142
+        ],
+        [
+          1990,
+          0.212
+        ],
+        [
+          1991,
+          0.302
+        ],
+        [
+          1992,
+          0.428
+        ],
+        [
+          1993,
+          0.619
+        ],
+        [
+          1994,
+          0.991
+        ],
+        [
+          1995,
+          1.586
+        ],
+        [
+          1996,
+          2.5
+        ],
+        [
+          1997,
+          3.655
+        ],
+        [
+          1998,
+          5.334
+        ],
+        [
+          1999,
+          8.123
+        ],
+        [
+          2005,
+          33.9
+        ],
+        [
+          2006,
+          41.7
+        ],
+        [
+          2007,
+          50.6
+        ],
+        [
+          2008,
+          59.7
+        ],
+        [
+          2009,
+          68
+        ],
+        [
+          2010,
+          76.6
+        ],
+        [
+          2011,
+          84.2
+        ],
+        [
+          2012,
+          88.5
+        ],
+        [
+          2013,
+          93.1
+        ],
+        [
+          2014,
+          96.7
+        ],
+        [
+          2015,
+          96.1
+        ],
+        [
+          2016,
+          99.3
+        ],
+        [
+          2017,
+          101.4
+        ],
+        [
+          2018,
+          103.1
+        ],
+        [
+          2019,
+          105.9
+        ],
+        [
+          2020,
+          104.8
+        ],
+        [
+          2021,
+          106.7
+        ],
+        [
+          2022,
+          108
+        ],
+        [
+          2023,
+          109.8
+        ],
+        [
+          2024,
+          110.4
+        ],
+        [
+          2025,
+          111.5
+        ]
+      ]
+    },
+    "verifiedOpenZenodoRecords": [
+      {
+        "id": 13881964,
+        "doi": "10.5281/zenodo.13881964",
+        "license": "cc-by-4.0",
+        "title": "River Ice Model (Phenology and Thickness)"
+      }
+    ]
+  },
+  "empiricalProvenance": [
+    {
+      "id": "owid_fixed_telephone",
+      "url": "https://ourworldindata.org/grapher/fixed-telephone-subscriptions-per-100-people.csv",
+      "licenseSpdx": "CC-BY-4.0",
+      "rawFilename": "owid-fixed-telephone.csv",
+      "bytes": 362187,
+      "sha256": "730bc92334d0cc59a2fcb5826f3d888076142a35202889939162e476f1d9a242",
+      "downloadedUtc": "2026-12-17T06:18:39.028307+00:00",
+      "rowCount": 12604
+    },
+    {
+      "id": "owid_internet_share",
+      "url": "https://ourworldindata.org/grapher/share-of-individuals-using-the-internet.csv",
+      "licenseSpdx": "CC-BY-4.0",
+      "rawFilename": "owid-internet-share.csv",
+      "bytes": 175640,
+      "sha256": "fa47251d5a7378dfd9349a196bbb6a202158caf103c300cdcdf09b1da1c6d4f7",
+      "downloadedUtc": "2026-12-17T06:18:39.622455+00:00",
+      "rowCount": 6659
+    },
+    {
+      "id": "owid_mobile_cellular",
+      "url": "https://ourworldindata.org/grapher/mobile-cellular-subscriptions-per-100-people.csv",
+      "licenseSpdx": "CC-BY-4.0",
+      "rawFilename": "owid-mobile-cellular.csv",
+      "bytes": 262826,
+      "sha256": "54fcd151b592ce937a3903fd3e9f19f92b9a7f13af20911e6a3b79159bc927a8",
+      "downloadedUtc": "2026-12-17T06:18:40.328557+00:00",
+      "rowCount": 9521
+    },
+    {
+      "id": "zenodo_open_communications_ice",
+      "url": "https://zenodo.org/api/records?q=river+ice+phenology+navigation&size=5",
+      "licenseSpdx": "CC-BY-4.0",
+      "rawFilename": "zenodo-open-ice-comm.json",
+      "bytes": 37734,
+      "sha256": "a1cf685f96df903341baed3170bff3515da91a42e5bf3a85143fa65829596d50",
+      "downloadedUtc": "2026-12-17T06:18:41.422934+00:00",
+      "rowCount": 1
+    }
+  ]
+}

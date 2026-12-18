@@ -1,0 +1,641 @@
+{
+  "schema": "EcoTwin.MultimodalCorridors.v1",
+  "licenseSpdx": "CC0-1.0",
+  "producer": "EcoTwin Phase 5 Wave 2A GPU 10-Mode Intermodal Corridors & Break-of-Bulk Baker",
+  "binaryArtifact": {
+    "path": "assets/harvest/multimodal-corridors.v1.etbuf",
+    "sha256": "1e94ecb913addbfaa9417b00815510eb79eb22cf54714a97d37f04f0071195b0",
+    "byteLength": 45552,
+    "magic": "ETMC0001",
+    "version": 1,
+    "endianness": "little",
+    "headerBytes": 64
+  },
+  "axes": {
+    "modes": [
+      "FootPorter",
+      "CanoePortage",
+      "PackCaravan",
+      "WagonRoad",
+      "RiverBarge",
+      "CoastalShip",
+      "RailSpur",
+      "RailTrunk",
+      "MotorHighway",
+      "BulkOceanicAir"
+    ],
+    "weathers": [
+      "Dry",
+      "RainMud",
+      "Snowpack",
+      "StormFlood"
+    ],
+    "eras": [
+      "FrontierPreIndustrial",
+      "RoadCanalSail",
+      "EarlyRailSteam",
+      "ModernIntermodal"
+    ],
+    "commodities": [
+      "Timber",
+      "Stone",
+      "Grain",
+      "Flour",
+      "Rations",
+      "Iron",
+      "Ammo"
+    ],
+    "logitFeatures": [
+      "bias",
+      "logDist",
+      "slopeNorm",
+      "weatherSev",
+      "urgency",
+      "smugglingPressure"
+    ],
+    "distScale": "log",
+    "distKmRange": [
+      5,
+      1200
+    ],
+    "distKnotsKm": [
+      5,
+      7.2053,
+      10.3832,
+      14.9628,
+      21.5622,
+      31.0723,
+      44.777,
+      64.5261,
+      92.9857,
+      133.9975,
+      193.0979,
+      278.2648,
+      400.995,
+      577.8561,
+      832.7229,
+      1200
+    ],
+    "slopeDegRange": [
+      0,
+      35
+    ],
+    "slopeKnotsDeg": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35
+    ],
+    "eraMaxActiveModeExclusive": [
+      3,
+      6,
+      8,
+      10
+    ]
+  },
+  "solverMetadata": {
+    "gpuModel": "NVIDIA L4",
+    "torchVersion": "2.14.1+cu130",
+    "corridorCount": 327680,
+    "fineSlopeCorridors": 22720,
+    "transshipmentSamples": 25600,
+    "logitChoiceCorridors": 143360,
+    "elapsedSeconds": 9.17
+  },
+  "tensors": {
+    "modalCostSpeedTensor": {
+      "byteOffset": 64,
+      "byteLength": 40960,
+      "shape": [
+        10,
+        4,
+        16,
+        8,
+        2
+      ],
+      "dtype": "float32",
+      "semantics": "[effectiveSpeedKmh, deliveredCostPerTonne] incl. self-consumption & cliffs"
+    },
+    "transshipmentMatrix": {
+      "byteOffset": 41024,
+      "byteLength": 800,
+      "shape": [
+        10,
+        10,
+        2
+      ],
+      "dtype": "float32",
+      "semantics": "[costPenaltyPerTonne, spoilageAttritionFrac] switching mode i -> j"
+    },
+    "modalShareLogitWeights": {
+      "byteOffset": 41824,
+      "byteLength": 1680,
+      "shape": [
+        7,
+        10,
+        6
+      ],
+      "dtype": "float32",
+      "semantics": "Multinomial logit matmul weights [bias,logDist,slopeNorm,weatherSev,urgency,smuggling]"
+    },
+    "eraOptimalModeGrid": {
+      "byteOffset": 43504,
+      "byteLength": 2048,
+      "shape": [
+        4,
+        16,
+        8
+      ],
+      "dtype": "float32",
+      "semantics": "Winning mode index (0..9 as exact float32 integer) over (era,distBin,slopeBin)"
+    }
+  },
+  "logitDiagnostics": {
+    "trainTop1Accuracy": 0.9161,
+    "valTop1Accuracy": 0.9167,
+    "perCommodityValTop1": {
+      "Timber": 0.9268,
+      "Stone": 0.9307,
+      "Grain": 0.9216,
+      "Flour": 0.9197,
+      "Rations": 0.917,
+      "Iron": 0.9082,
+      "Ammo": 0.8933
+    },
+    "logitChoiceCorridors": 143360
+  },
+  "discoveredCrossoversAndCliffs": {
+    "flatDryCrossoversKm": {
+      "bargeBeatsWagon": 36.6,
+      "shipBeatsWagon": 59,
+      "shipBeatsBarge": 251.3,
+      "railSpurBeatsWagon": 20.8,
+      "railTrunkBeatsRailSpur": 115.9,
+      "shipBeatsRailTrunk": 701,
+      "railTrunkBeatsHighway": 176.9
+    },
+    "weatherSpeedRatiosFlat100km": {
+      "canoeSnowOverDry": 0.0806,
+      "wagonRainMudOverDry": 0.4229,
+      "bargeSnowOverDry": 0.079,
+      "shipStormOverDry": 0.3854,
+      "railSpurSnowOverDry": 0.849,
+      "railTrunkSnowOverDry": 0.8838
+    },
+    "slopeSpeedsKmhAt200kmDry": {
+      "FootPorter": {
+        "0deg": 4.26,
+        "2deg": 4.27,
+        "4deg": 3.91,
+        "10deg": 2.71,
+        "12deg": 2.39,
+        "22deg": 1.2,
+        "35deg": 0.28
+      },
+      "CanoePortage": {
+        "0deg": 5.99,
+        "2deg": 5.5,
+        "4deg": 2.47,
+        "10deg": 0.12,
+        "12deg": 0.09,
+        "22deg": 0.09,
+        "35deg": 0.09
+      },
+      "PackCaravan": {
+        "0deg": 5.39,
+        "2deg": 4.94,
+        "4deg": 4.55,
+        "10deg": 3.43,
+        "12deg": 3.15,
+        "22deg": 0.92,
+        "35deg": 0.08
+      },
+      "WagonRoad": {
+        "0deg": 9.29,
+        "2deg": 8.8,
+        "4deg": 7.4,
+        "10deg": 2.2,
+        "12deg": 0.78,
+        "22deg": 0.14,
+        "35deg": 0.14
+      },
+      "RiverBarge": {
+        "0deg": 8.44,
+        "2deg": 7.7,
+        "4deg": 2.96,
+        "10deg": 0.14,
+        "12deg": 0.13,
+        "22deg": 0.13,
+        "35deg": 0.13
+      },
+      "CoastalShip": {
+        "0deg": 15.06,
+        "2deg": 7.62,
+        "4deg": 1.96,
+        "10deg": 0.24,
+        "12deg": 0.23,
+        "22deg": 0.23,
+        "35deg": 0.23
+      },
+      "RailSpur": {
+        "0deg": 25.71,
+        "2deg": 23.48,
+        "4deg": 12.44,
+        "10deg": 0.75,
+        "12deg": 0.47,
+        "22deg": 0.38,
+        "35deg": 0.39
+      },
+      "RailTrunk": {
+        "0deg": 48.3,
+        "2deg": 22.46,
+        "4deg": 2.21,
+        "10deg": 0.75,
+        "12deg": 0.74,
+        "22deg": 0.74,
+        "35deg": 0.75
+      },
+      "MotorHighway": {
+        "0deg": 65.97,
+        "2deg": 64.99,
+        "4deg": 62.16,
+        "10deg": 49.46,
+        "12deg": 37.28,
+        "22deg": 1.29,
+        "35deg": 1
+      },
+      "BulkOceanicAir": {
+        "0deg": 152.38,
+        "2deg": 152.53,
+        "4deg": 152.27,
+        "10deg": 152.18,
+        "12deg": 151.97,
+        "22deg": 152.37,
+        "35deg": 151.67
+      }
+    },
+    "transshipmentSummary": {
+      "maxDiagAbs": 0,
+      "shipToFootCostUsd": 31.19,
+      "footToShipCostUsd": 24.83,
+      "railToHighwayCostUsd": 11.07,
+      "shipToRailCostUsd": 10.74
+    },
+    "eraDistinctWinningModes": {
+      "FrontierPreIndustrial": [
+        0,
+        1,
+        2
+      ],
+      "RoadCanalSail": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "EarlyRailSteam": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "ModernIntermodal": [
+        0,
+        2,
+        5,
+        7,
+        8,
+        9
+      ]
+    }
+  },
+  "parityTestVectors": [
+    {
+      "id": "modal_canoe_snow_freeze",
+      "tensor": "modalCostSpeedTensor",
+      "input": {
+        "mode": 1,
+        "weather": 2,
+        "distKm": 60,
+        "slopeDeg": 0
+      },
+      "expected": {
+        "effectiveSpeedKmh": 0.48427,
+        "deliveredCostPerTonne": 259.00595
+      }
+    },
+    {
+      "id": "modal_wagon_rainmud_hill",
+      "tensor": "modalCostSpeedTensor",
+      "input": {
+        "mode": 3,
+        "weather": 1,
+        "distKm": 80,
+        "slopeDeg": 10
+      },
+      "expected": {
+        "effectiveSpeedKmh": 0.89345,
+        "deliveredCostPerTonne": 739.39917
+      }
+    },
+    {
+      "id": "modal_railtrunk_dry_longhaul",
+      "tensor": "modalCostSpeedTensor",
+      "input": {
+        "mode": 7,
+        "weather": 0,
+        "distKm": 450,
+        "slopeDeg": 0
+      },
+      "expected": {
+        "effectiveSpeedKmh": 48.95668,
+        "deliveredCostPerTonne": 54.11176
+      }
+    },
+    {
+      "id": "modal_air_storm_alpine",
+      "tensor": "modalCostSpeedTensor",
+      "input": {
+        "mode": 9,
+        "weather": 3,
+        "distKm": 600,
+        "slopeDeg": 25
+      },
+      "expected": {
+        "effectiveSpeedKmh": 98.95722,
+        "deliveredCostPerTonne": 537.53082
+      }
+    },
+    {
+      "id": "trans_diag_zero_rail",
+      "tensor": "transshipmentMatrix",
+      "input": {
+        "fromMode": 7,
+        "toMode": 7
+      },
+      "expected": {
+        "costPenaltyPerTonne": 0,
+        "spoilageAttritionFrac": 0
+      }
+    },
+    {
+      "id": "trans_ship_to_foot_breakbulk",
+      "tensor": "transshipmentMatrix",
+      "input": {
+        "fromMode": 5,
+        "toMode": 0
+      },
+      "expected": {
+        "costPenaltyPerTonne": 31.18972,
+        "spoilageAttritionFrac": 0.07249
+      }
+    },
+    {
+      "id": "trans_foot_to_ship_asym",
+      "tensor": "transshipmentMatrix",
+      "input": {
+        "fromMode": 0,
+        "toMode": 5
+      },
+      "expected": {
+        "costPenaltyPerTonne": 24.83181,
+        "spoilageAttritionFrac": 0.03455
+      }
+    },
+    {
+      "id": "trans_rail_to_highway_intermodal",
+      "tensor": "transshipmentMatrix",
+      "input": {
+        "fromMode": 7,
+        "toMode": 8
+      },
+      "expected": {
+        "costPenaltyPerTonne": 11.06708,
+        "spoilageAttritionFrac": 0.02212
+      }
+    },
+    {
+      "id": "logit_timber_flat_bulk",
+      "tensor": "modalShareLogitWeights",
+      "input": {
+        "commodity": 0,
+        "features": [
+          1,
+          0.72,
+          0,
+          0,
+          0.1,
+          0
+        ]
+      },
+      "expected": {
+        "logits": [
+          -11.31275,
+          -1.27158,
+          -3.13237,
+          0.60904,
+          -0.55606,
+          0.36454,
+          5.33592,
+          6.66991,
+          7.68382,
+          -4.39048
+        ],
+        "probs": [
+          0,
+          0.00009,
+          0.00001,
+          0.00058,
+          0.00018,
+          0.00045,
+          0.06545,
+          0.24844,
+          0.68479,
+          0
+        ],
+        "topMode": 8
+      }
+    },
+    {
+      "id": "logit_grain_mid_mud",
+      "tensor": "modalShareLogitWeights",
+      "input": {
+        "commodity": 2,
+        "features": [
+          1,
+          0.45,
+          0.14,
+          0.35,
+          0.3,
+          0.1
+        ]
+      },
+      "expected": {
+        "logits": [
+          -5.18119,
+          -1.49094,
+          0.56651,
+          0.38603,
+          -1.0862,
+          -1.20764,
+          2.57795,
+          1.70932,
+          6.60659,
+          -2.88041
+        ],
+        "probs": [
+          0.00001,
+          0.0003,
+          0.00231,
+          0.00193,
+          0.00044,
+          0.00039,
+          0.01727,
+          0.00724,
+          0.97004,
+          0.00007
+        ],
+        "topMode": 8
+      }
+    },
+    {
+      "id": "logit_iron_urgent_long",
+      "tensor": "modalShareLogitWeights",
+      "input": {
+        "commodity": 5,
+        "features": [
+          1,
+          0.8,
+          0.1,
+          0,
+          0.9,
+          0
+        ]
+      },
+      "expected": {
+        "logits": [
+          -9.63729,
+          -1.94548,
+          -4.34713,
+          -0.81587,
+          -1.75269,
+          -1.03532,
+          3.4239,
+          4.19752,
+          8.04923,
+          3.86312
+        ],
+        "probs": [
+          0,
+          0.00004,
+          0,
+          0.00013,
+          0.00005,
+          0.00011,
+          0.00936,
+          0.0203,
+          0.95547,
+          0.01453
+        ],
+        "topMode": 8
+      }
+    },
+    {
+      "id": "logit_ammo_steep_smuggle",
+      "tensor": "modalShareLogitWeights",
+      "input": {
+        "commodity": 6,
+        "features": [
+          1,
+          0.4,
+          0.65,
+          0.35,
+          0.85,
+          0.95
+        ]
+      },
+      "expected": {
+        "logits": [
+          4.58532,
+          -2.0736,
+          4.74404,
+          -2.1621,
+          -5.02902,
+          -3.52991,
+          -3.91781,
+          -5.4299,
+          3.8795,
+          8.93349
+        ],
+        "probs": [
+          0.0125,
+          0.00002,
+          0.01465,
+          0.00001,
+          0,
+          0,
+          0,
+          0,
+          0.00617,
+          0.96664
+        ],
+        "topMode": 9
+      }
+    },
+    {
+      "id": "era0_frontier_mountain",
+      "tensor": "eraOptimalModeGrid",
+      "input": {
+        "era": 0,
+        "distBin": 8,
+        "slopeBin": 3
+      },
+      "expected": {
+        "winningMode": 2
+      }
+    },
+    {
+      "id": "era1_roadcanal_long_flat",
+      "tensor": "eraOptimalModeGrid",
+      "input": {
+        "era": 1,
+        "distBin": 13,
+        "slopeBin": 0
+      },
+      "expected": {
+        "winningMode": 5
+      }
+    },
+    {
+      "id": "era2_earlyrail_trunk_flat",
+      "tensor": "eraOptimalModeGrid",
+      "input": {
+        "era": 2,
+        "distBin": 11,
+        "slopeBin": 0
+      },
+      "expected": {
+        "winningMode": 7
+      }
+    },
+    {
+      "id": "era3_modern_highway_short",
+      "tensor": "eraOptimalModeGrid",
+      "input": {
+        "era": 3,
+        "distBin": 5,
+        "slopeBin": 0
+      },
+      "expected": {
+        "winningMode": 8
+      }
+    }
+  ]
+}

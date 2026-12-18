@@ -1,0 +1,558 @@
+{
+  "schema": "EcoTwin.StrategicNetworkDynamics.v1",
+  "licenseSpdx": "CC0-1.0",
+  "generatedUtc": "2026-12-17T06:26:00Z",
+  "producer": "EcoTwin Phase 6a Wave 2 GPU Strategic Network Baker (ETSN0001)",
+  "binaryArtifact": {
+    "path": "assets/harvest/strategic-network-dynamics.v1.etbuf",
+    "magic": "ETSN0001",
+    "version": 1,
+    "endianness": "little",
+    "headerBytes": 64,
+    "headerFormat": "<8s10I4f",
+    "byteLength": 28736,
+    "sha256": "798e5c85ac580409640dd7d04a1f1a7b6a8e124cba2f21f120b8715c2c007700"
+  },
+  "dimensions": {
+    "monetaryCount": 3,
+    "eraCount": 4,
+    "climateZoneCount": 4,
+    "monthCount": 12,
+    "modeCount": 10,
+    "gridBins": 16
+  },
+  "axes": {
+    "monetaryRegimes": [
+      "Barter",
+      "SilverCoinage",
+      "CreditDebasement"
+    ],
+    "eras": [
+      "FrontierPreIndustrial",
+      "RoadCanalSail",
+      "EarlyRailSteam",
+      "ModernIntermodal"
+    ],
+    "climateZones": [
+      "TemperateRiver",
+      "BorealIce",
+      "AlpineHighland",
+      "CoastalMaritime"
+    ],
+    "months": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "modes": [
+      "FootPorter",
+      "CanoePortage",
+      "PackCaravan",
+      "WagonRoad",
+      "RiverBarge",
+      "CoastalShip",
+      "RailSpur",
+      "RailTrunk",
+      "MotorHighway",
+      "BulkOceanicAir"
+    ]
+  },
+  "tensors": {
+    "influenceSpreadTensor": {
+      "byteOffset": 64,
+      "byteLength": 6144,
+      "shape": [
+        3,
+        16,
+        16,
+        2
+      ],
+      "dtype": "float32",
+      "semantics": "[influenceStrength (0..1), currencyFlipProb (0..1)] across (monetary 0..2, trustDiffNorm 0..1, tradeVolNorm 0..1)"
+    },
+    "envoyRecoveryTensor": {
+      "byteOffset": 6208,
+      "byteLength": 6144,
+      "shape": [
+        3,
+        16,
+        16,
+        2
+      ],
+      "dtype": "float32",
+      "semantics": "[trustRebuildGain (0..0.35), interceptionRisk (0..0.85)] across (monetary 0..2, envoyEffortNorm 0..1, conflictHazardNorm 0..1)"
+    },
+    "rumorLagArbitrageTensor": {
+      "byteOffset": 12352,
+      "byteLength": 8192,
+      "shape": [
+        4,
+        16,
+        16,
+        2
+      ],
+      "dtype": "float32",
+      "semantics": "[priceLagTicks (0..18), arbitrageSpreadBonus (0..1.5)] across (era 0..3, hopDistNorm 0..1, signalTowerCoverage 0..1)"
+    },
+    "seasonalTopologyMatrix": {
+      "byteOffset": 20544,
+      "byteLength": 3840,
+      "shape": [
+        4,
+        12,
+        10,
+        2
+      ],
+      "dtype": "float32",
+      "semantics": "[seasonalSpeedMult (0.10..1.65), seasonalCapacityMult (0.10..1.75)] across (climateZone 0..3, month 0..11, mode 0..9)"
+    },
+    "tollMonopolyLeverageTensor": {
+      "byteOffset": 24384,
+      "byteLength": 1280,
+      "shape": [
+        10,
+        16,
+        2
+      ],
+      "dtype": "float32",
+      "semantics": "[capturedTollShare (0..0.55), bypassReRouteRate (0..0.85)] across (interchangeMode 0..9, monopolyControlNorm 0..1)"
+    },
+    "debtTrapVulnerabilityGrid": {
+      "byteOffset": 25664,
+      "byteLength": 3072,
+      "shape": [
+        3,
+        16,
+        16
+      ],
+      "dtype": "float32",
+      "semantics": "collapseMultiplier (1.0..4.5) across (monetary 0..2, rivalDependencyNorm 0..1, bridgeCutSeverity 0..1)"
+    }
+  },
+  "solverMetadata": {
+    "backend": "torch_cuda",
+    "acceleratorModel": "Tesla T4",
+    "torchVersion": "2.14.1+cu130",
+    "rolloutBreakdown": {
+      "influenceSpreadTensor": 196608,
+      "envoyRecoveryTensor": 196608,
+      "rumorLagArbitrageTensor": 262144,
+      "seasonalTopologyMatrix": 122880,
+      "tollMonopolyLeverageTensor": 163840,
+      "debtTrapVulnerabilityGrid": 245760
+    },
+    "totalRollouts": 1187840,
+    "wallSeconds": 0.77,
+    "seed": 20261218,
+    "anchorSchemas": {
+      "pillar12": "EcoTwin.InfoRumorLagEras.v1",
+      "pillar13": "EcoTwin.SeasonalEnvoyChokepoints.v1"
+    }
+  },
+  "strategicDiagnostics": {
+    "influence": {
+      "peakByRegime": {
+        "Barter": 0.4295,
+        "SilverCoinage": 0.6834,
+        "CreditDebasement": 0.9075
+      },
+      "peakFlipByRegime": {
+        "Barter": 0.3094,
+        "SilverCoinage": 0.7854,
+        "CreditDebasement": 0.965
+      }
+    },
+    "envoy": {
+      "baseRebuildYears": 9,
+      "silverEffectiveTauYears": 2.7227,
+      "creditEffectiveTauYears": 2.5092,
+      "silverSpeedupRatio": 3.3055,
+      "warzoneInterceptionByRegime": {
+        "Barter": 0.4921,
+        "SilverCoinage": 0.6309,
+        "CreditDebasement": 0.7697
+      }
+    },
+    "rumor": {
+      "maxLagNoTowersByEra": {
+        "FrontierPreIndustrial": 14.4638,
+        "RoadCanalSail": 8.1795,
+        "EarlyRailSteam": 2.5935,
+        "ModernIntermodal": 0.6484
+      },
+      "lagCollapseFracByEra": {
+        "FrontierPreIndustrial": 0.86,
+        "RoadCanalSail": 0.88,
+        "EarlyRailSteam": 0.9,
+        "ModernIntermodal": 0.92
+      },
+      "flashCrashCouplingCliffs": {
+        "FrontierPreIndustrial": 1.89,
+        "RoadCanalSail": 2.304,
+        "EarlyRailSteam": 3.33,
+        "ModernIntermodal": 4.41
+      }
+    },
+    "seasonal": {
+      "borealJanBargeSpeed": 0.1265,
+      "borealJanWagonIceRoadSpeed": 1.2479,
+      "borealJanWagonIceRoadCap": 1.3802,
+      "borealAprWagonMudSpeed": 0.3789,
+      "coastalMaritimeShipMinSpeed": 0.8202,
+      "railTrunkMinSpeed": 0.8791
+    },
+    "tollMonopoly": {
+      "fullControlCaptureByMode": {
+        "FootPorter": 0.0972,
+        "CanoePortage": 0.2188,
+        "PackCaravan": 0.1213,
+        "WagonRoad": 0.1658,
+        "RiverBarge": 0.3925,
+        "CoastalShip": 0.4454,
+        "RailSpur": 0.4163,
+        "RailTrunk": 0.4805,
+        "MotorHighway": 0.1727,
+        "BulkOceanicAir": 0.4834
+      },
+      "fullControlBypassByMode": {
+        "FootPorter": 0.8186,
+        "CanoePortage": 0.6019,
+        "PackCaravan": 0.7843,
+        "WagonRoad": 0.7232,
+        "RiverBarge": 0.3791,
+        "CoastalShip": 0.3015,
+        "RailSpur": 0.3518,
+        "RailTrunk": 0.224,
+        "MotorHighway": 0.7645,
+        "BulkOceanicAir": 0.1747
+      }
+    },
+    "debtTrap": {
+      "peakCollapseByRegime": {
+        "Barter": 1.7003,
+        "SilverCoinage": 2.4962,
+        "CreditDebasement": 3.925
+      },
+      "postCliffBin11ByRegime": {
+        "Barter": 1.3866,
+        "SilverCoinage": 1.8239,
+        "CreditDebasement": 2.6094
+      }
+    }
+  },
+  "parityTestVectors": [
+    {
+      "id": "inf_barter_zero",
+      "tensor": "influenceSpreadTensor",
+      "input": {
+        "monetary": 0,
+        "trustDiffBin": 0,
+        "tradeVolBin": 0
+      },
+      "expected": {
+        "influenceStrength": 0,
+        "currencyFlipProb": 0
+      }
+    },
+    {
+      "id": "inf_barter_high",
+      "tensor": "influenceSpreadTensor",
+      "input": {
+        "monetary": 0,
+        "trustDiffBin": 15,
+        "tradeVolBin": 15
+      },
+      "expected": {
+        "influenceStrength": 0.429549,
+        "currencyFlipProb": 0.309368
+      }
+    },
+    {
+      "id": "inf_silver_mid",
+      "tensor": "influenceSpreadTensor",
+      "input": {
+        "monetary": 1,
+        "trustDiffBin": 8,
+        "tradeVolBin": 10
+      },
+      "expected": {
+        "influenceStrength": 0.333528,
+        "currencyFlipProb": 0.25346
+      }
+    },
+    {
+      "id": "inf_credit_hegemon",
+      "tensor": "influenceSpreadTensor",
+      "input": {
+        "monetary": 2,
+        "trustDiffBin": 15,
+        "tradeVolBin": 15
+      },
+      "expected": {
+        "influenceStrength": 0.907499,
+        "currencyFlipProb": 0.964986
+      }
+    },
+    {
+      "id": "envoy_barter_idle",
+      "tensor": "envoyRecoveryTensor",
+      "input": {
+        "monetary": 0,
+        "envoyEffortBin": 0,
+        "conflictHazardBin": 0
+      },
+      "expected": {
+        "trustRebuildGain": 0,
+        "interceptionRisk": 0.01092
+      }
+    },
+    {
+      "id": "envoy_silver_peace_max",
+      "tensor": "envoyRecoveryTensor",
+      "input": {
+        "monetary": 1,
+        "envoyEffortBin": 15,
+        "conflictHazardBin": 0
+      },
+      "expected": {
+        "trustRebuildGain": 0.256171,
+        "interceptionRisk": 0.01288
+      }
+    },
+    {
+      "id": "envoy_credit_peace_max",
+      "tensor": "envoyRecoveryTensor",
+      "input": {
+        "monetary": 2,
+        "envoyEffortBin": 15,
+        "conflictHazardBin": 0
+      },
+      "expected": {
+        "trustRebuildGain": 0.287421,
+        "interceptionRisk": 0.015714
+      }
+    },
+    {
+      "id": "envoy_credit_warzone",
+      "tensor": "envoyRecoveryTensor",
+      "input": {
+        "monetary": 2,
+        "envoyEffortBin": 12,
+        "conflictHazardBin": 15
+      },
+      "expected": {
+        "trustRebuildGain": 0.118674,
+        "interceptionRisk": 0.752514
+      }
+    },
+    {
+      "id": "rumor_frontier_no_towers",
+      "tensor": "rumorLagArbitrageTensor",
+      "input": {
+        "era": 0,
+        "hopDistBin": 15,
+        "signalTowerBin": 0
+      },
+      "expected": {
+        "priceLagTicks": 14.463831,
+        "arbitrageSpreadBonus": 1.345505
+      }
+    },
+    {
+      "id": "rumor_frontier_full_towers",
+      "tensor": "rumorLagArbitrageTensor",
+      "input": {
+        "era": 0,
+        "hopDistBin": 15,
+        "signalTowerBin": 15
+      },
+      "expected": {
+        "priceLagTicks": 2.024936,
+        "arbitrageSpreadBonus": 0.215314
+      }
+    },
+    {
+      "id": "rumor_rail_mid",
+      "tensor": "rumorLagArbitrageTensor",
+      "input": {
+        "era": 2,
+        "hopDistBin": 10,
+        "signalTowerBin": 7
+      },
+      "expected": {
+        "priceLagTicks": 0.951423,
+        "arbitrageSpreadBonus": 0.192595
+      }
+    },
+    {
+      "id": "rumor_modern_full_towers",
+      "tensor": "rumorLagArbitrageTensor",
+      "input": {
+        "era": 3,
+        "hopDistBin": 15,
+        "signalTowerBin": 15
+      },
+      "expected": {
+        "priceLagTicks": 0.05187,
+        "arbitrageSpreadBonus": 0.028708
+      }
+    },
+    {
+      "id": "season_boreal_jan_barge_freeze",
+      "tensor": "seasonalTopologyMatrix",
+      "input": {
+        "climateZone": 1,
+        "month": 0,
+        "mode": 4
+      },
+      "expected": {
+        "seasonalSpeedMult": 0.126479,
+        "seasonalCapacityMult": 0.122986
+      }
+    },
+    {
+      "id": "season_boreal_jan_wagon_iceroad",
+      "tensor": "seasonalTopologyMatrix",
+      "input": {
+        "climateZone": 1,
+        "month": 0,
+        "mode": 3
+      },
+      "expected": {
+        "seasonalSpeedMult": 1.247877,
+        "seasonalCapacityMult": 1.380152
+      }
+    },
+    {
+      "id": "season_boreal_apr_wagon_mud",
+      "tensor": "seasonalTopologyMatrix",
+      "input": {
+        "climateZone": 1,
+        "month": 3,
+        "mode": 3
+      },
+      "expected": {
+        "seasonalSpeedMult": 0.378866,
+        "seasonalCapacityMult": 0.485073
+      }
+    },
+    {
+      "id": "season_coastal_jan_ship_open",
+      "tensor": "seasonalTopologyMatrix",
+      "input": {
+        "climateZone": 3,
+        "month": 0,
+        "mode": 5
+      },
+      "expected": {
+        "seasonalSpeedMult": 0.96369,
+        "seasonalCapacityMult": 0.970291
+      }
+    },
+    {
+      "id": "toll_foot_monopoly",
+      "tensor": "tollMonopolyLeverageTensor",
+      "input": {
+        "mode": 0,
+        "monopolyControlBin": 15
+      },
+      "expected": {
+        "capturedTollShare": 0.097163,
+        "bypassReRouteRate": 0.818596
+      }
+    },
+    {
+      "id": "toll_barge_mid",
+      "tensor": "tollMonopolyLeverageTensor",
+      "input": {
+        "mode": 4,
+        "monopolyControlBin": 8
+      },
+      "expected": {
+        "capturedTollShare": 0.204292,
+        "bypassReRouteRate": 0.161717
+      }
+    },
+    {
+      "id": "toll_ship_monopoly",
+      "tensor": "tollMonopolyLeverageTensor",
+      "input": {
+        "mode": 5,
+        "monopolyControlBin": 15
+      },
+      "expected": {
+        "capturedTollShare": 0.445429,
+        "bypassReRouteRate": 0.30153
+      }
+    },
+    {
+      "id": "toll_railtrunk_monopoly",
+      "tensor": "tollMonopolyLeverageTensor",
+      "input": {
+        "mode": 7,
+        "monopolyControlBin": 15
+      },
+      "expected": {
+        "capturedTollShare": 0.480537,
+        "bypassReRouteRate": 0.224004
+      }
+    },
+    {
+      "id": "debt_credit_zero_cut",
+      "tensor": "debtTrapVulnerabilityGrid",
+      "input": {
+        "monetary": 2,
+        "dependencyBin": 15,
+        "bridgeCutBin": 0
+      },
+      "expected": {
+        "collapseMultiplier": 1
+      }
+    },
+    {
+      "id": "debt_barter_full_cut",
+      "tensor": "debtTrapVulnerabilityGrid",
+      "input": {
+        "monetary": 0,
+        "dependencyBin": 15,
+        "bridgeCutBin": 15
+      },
+      "expected": {
+        "collapseMultiplier": 1.700348
+      }
+    },
+    {
+      "id": "debt_silver_cliff",
+      "tensor": "debtTrapVulnerabilityGrid",
+      "input": {
+        "monetary": 1,
+        "dependencyBin": 11,
+        "bridgeCutBin": 11
+      },
+      "expected": {
+        "collapseMultiplier": 1.823866
+      }
+    },
+    {
+      "id": "debt_credit_collapse_peak",
+      "tensor": "debtTrapVulnerabilityGrid",
+      "input": {
+        "monetary": 2,
+        "dependencyBin": 15,
+        "bridgeCutBin": 15
+      },
+      "expected": {
+        "collapseMultiplier": 3.92497
+      }
+    }
+  ]
+}

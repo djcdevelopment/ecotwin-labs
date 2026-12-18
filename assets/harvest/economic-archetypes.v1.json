@@ -1,0 +1,455 @@
+{
+  "schema": "EcoTwin.EconomicArchetypes.v1",
+  "archetypeOrder": [
+    "NordicFjord",
+    "RiverBreadbasket",
+    "HighlandTimberOre",
+    "WartimeSiege",
+    "MercantileCrossroads"
+  ],
+  "monetaryRegimeOrder": [
+    "Barter",
+    "SilverCoinage",
+    "CreditDebasement"
+  ],
+  "commodityOrder": [
+    "Timber",
+    "Stone",
+    "Grain",
+    "Flour",
+    "Rations",
+    "Iron",
+    "Ammo"
+  ],
+  "shockOrder": [
+    "drought",
+    "burnFrac",
+    "craterLoad",
+    "breachLoad",
+    "winterSev",
+    "debasement",
+    "popPressure",
+    "yieldShock"
+  ],
+  "stateOrder": [
+    "logPrice_Timber",
+    "logPrice_Stone",
+    "logPrice_Grain",
+    "logPrice_Flour",
+    "logPrice_Rations",
+    "logPrice_Iron",
+    "logPrice_Ammo",
+    "invRatio_Timber",
+    "invRatio_Stone",
+    "invRatio_Grain",
+    "invRatio_Flour",
+    "invRatio_Rations",
+    "invRatio_Iron",
+    "invRatio_Ammo",
+    "caloricReserve",
+    "settlementMorale"
+  ],
+  "nominalSupply": [
+    80,
+    70,
+    100,
+    50,
+    60,
+    45,
+    35
+  ],
+  "basePrices": [
+    10,
+    12,
+    8,
+    14,
+    18,
+    25,
+    35
+  ],
+  "caloricThresholdsKcal": {
+    "adequateBaseline": 2100,
+    "acuteDeficit": 1700,
+    "famineCliff": 1350
+  },
+  "moraleThresholds": {
+    "resilientMinMorale": 0.7,
+    "stressMinMorale": 0.45,
+    "unrestMinMorale": 0.25
+  },
+  "empiricalSources": [
+    {
+      "file": "agronomy-climate-yield.v1.json",
+      "sha256": "0eb1dd7e0a6662e98d55bb163ec80b56e023cb900d07bf4bd18b7b8534f5c79b"
+    },
+    {
+      "file": "historical-market-regimes.v1.json",
+      "sha256": "7fab712ffbbc4537a6602d029c406943c0e1617a54da0a76a8062cc3bd4e5f89"
+    },
+    {
+      "file": "demography-labor-cliffs.v1.json",
+      "sha256": "d274f6fd07d5373c5ca454625037fd6077394961fad9b3ac15505c926674c110"
+    },
+    {
+      "file": "stoichiometry-leontief.v1.json",
+      "sha256": "ebdb3bf32c5014c0412d655ca3e768917b52de33eb8f226fc2ceb3646a46d68e"
+    },
+    {
+      "file": "historical-crisis-benchmarks.v1.json",
+      "sha256": "66604151720fccc29749c85a11471e62973467ec7225e881fd9879d2f2266d22"
+    },
+    {
+      "file": "terrain-logistics-gravity.v1.json",
+      "sha256": "fa230f755ff078b3aaf1b70ae975c1a335230d253f524d141ff6176785de8127"
+    }
+  ],
+  "logisticsEnriched": true,
+  "archetypes": [
+    {
+      "index": 0,
+      "id": "NordicFjord",
+      "climateAnchor": "nordic_fjord_trondheim",
+      "soilClass": "temperate_forest_soil",
+      "slopeDeg": 16,
+      "elevM": 263.4,
+      "arableShare": 0.42,
+      "craftLaborShare": 0.36,
+      "hubEndowments": [
+        1.45,
+        0.95,
+        0.85,
+        0.9,
+        0.85
+      ],
+      "invEq": [
+        1.24,
+        0.98,
+        0.88,
+        0.9,
+        0.92,
+        0.96,
+        0.92
+      ],
+      "calEq": 1.06,
+      "morEq": 0.96,
+      "droughtSens": 0.72,
+      "winterSens": 1.38,
+      "siegeWear": 1.04,
+      "convoyExp": 1.16,
+      "hoardSens": 1.06,
+      "debaseSens": 0.82,
+      "importReliance": [
+        0,
+        0.04,
+        0.32,
+        0.14,
+        0.08,
+        0.06,
+        0.02
+      ],
+      "foodDemandScale": 1.03,
+      "ammoBurnScale": 0.85,
+      "fuelScale": 1.4,
+      "empiricalClimate": {
+        "t2mAnnC": 4.31,
+        "precipMmYr": 1482.2,
+        "gdd5": 938.1,
+        "frostFreeDays": 190.6,
+        "moistureIndex": 1.5
+      },
+      "empiricalSoil": {
+        "baseFertility": 0.741,
+        "waterRetention": 1.1532,
+        "depletionPerHarvest": 0.065,
+        "fallowRecoveryPerYear": 0.11
+      }
+    },
+    {
+      "index": 1,
+      "id": "RiverBreadbasket",
+      "climateAnchor": "grain_plain_iowa",
+      "soilClass": "rich_alluvial_loam",
+      "slopeDeg": 3,
+      "elevM": 165,
+      "arableShare": 1.38,
+      "craftLaborShare": 0.32,
+      "hubEndowments": [
+        0.85,
+        0.78,
+        1.45,
+        1.35,
+        0.75
+      ],
+      "invEq": [
+        0.94,
+        0.9,
+        1.24,
+        1.18,
+        1.16,
+        0.86,
+        0.84
+      ],
+      "calEq": 1.18,
+      "morEq": 0.97,
+      "droughtSens": 1.2,
+      "winterSens": 0.74,
+      "siegeWear": 0.8,
+      "convoyExp": 0.72,
+      "hoardSens": 0.84,
+      "debaseSens": 0.88,
+      "importReliance": [
+        0.14,
+        0.16,
+        0,
+        0,
+        0,
+        0.22,
+        0.1
+      ],
+      "foodDemandScale": 0.9,
+      "ammoBurnScale": 0.72,
+      "fuelScale": 0.8,
+      "empiricalClimate": {
+        "t2mAnnC": 9.59,
+        "precipMmYr": 865.6,
+        "gdd5": 2710.5,
+        "frostFreeDays": 215.2,
+        "moistureIndex": 1.1023
+      },
+      "empiricalSoil": {
+        "baseFertility": 0.8134,
+        "waterRetention": 1.0666,
+        "depletionPerHarvest": 0.055,
+        "fallowRecoveryPerYear": 0.14
+      }
+    },
+    {
+      "index": 2,
+      "id": "HighlandTimberOre",
+      "climateAnchor": "highland_wyoming",
+      "soilClass": "steep_rocky_highland",
+      "slopeDeg": 21,
+      "elevM": 1520,
+      "arableShare": 0.54,
+      "craftLaborShare": 0.44,
+      "hubEndowments": [
+        1.35,
+        1.55,
+        0.74,
+        0.8,
+        1.22
+      ],
+      "invEq": [
+        1.18,
+        1.24,
+        0.84,
+        0.86,
+        0.88,
+        1.28,
+        1.12
+      ],
+      "calEq": 1.04,
+      "morEq": 0.95,
+      "droughtSens": 1.04,
+      "winterSens": 1.24,
+      "siegeWear": 1.04,
+      "convoyExp": 1.22,
+      "hoardSens": 1.12,
+      "debaseSens": 1.12,
+      "importReliance": [
+        0,
+        0,
+        0.38,
+        0.2,
+        0.12,
+        0,
+        0
+      ],
+      "foodDemandScale": 1.04,
+      "ammoBurnScale": 0.95,
+      "fuelScale": 1.26,
+      "empiricalClimate": {
+        "t2mAnnC": 6.95,
+        "precipMmYr": 362,
+        "gdd5": 1846.4,
+        "frostFreeDays": 165.6,
+        "moistureIndex": 0.5245
+      },
+      "empiricalSoil": {
+        "baseFertility": 0.5476,
+        "waterRetention": 1.0818,
+        "depletionPerHarvest": 0.095,
+        "fallowRecoveryPerYear": 0.065
+      }
+    },
+    {
+      "index": 3,
+      "id": "WartimeSiege",
+      "climateAnchor": "foothills_bavaria",
+      "soilClass": "arid_steppe",
+      "slopeDeg": 11,
+      "elevM": 623,
+      "arableShare": 0.68,
+      "craftLaborShare": 0.5,
+      "hubEndowments": [
+        0.95,
+        1.1,
+        0.88,
+        1.12,
+        1.65
+      ],
+      "invEq": [
+        0.94,
+        1,
+        0.8,
+        0.82,
+        0.86,
+        1.02,
+        1.18
+      ],
+      "calEq": 1,
+      "morEq": 0.96,
+      "droughtSens": 1.06,
+      "winterSens": 1.12,
+      "siegeWear": 1.72,
+      "convoyExp": 1.6,
+      "hoardSens": 1.42,
+      "debaseSens": 1.16,
+      "importReliance": [
+        0.18,
+        0.12,
+        0.4,
+        0.22,
+        0.2,
+        0.22,
+        0.18
+      ],
+      "foodDemandScale": 1.28,
+      "ammoBurnScale": 2.05,
+      "fuelScale": 1.15,
+      "empiricalClimate": {
+        "t2mAnnC": 8.57,
+        "precipMmYr": 1102.6,
+        "gdd5": 1883.9,
+        "frostFreeDays": 235.7,
+        "moistureIndex": 1.4731
+      },
+      "empiricalSoil": {
+        "baseFertility": 0.6166,
+        "waterRetention": 1.0538,
+        "depletionPerHarvest": 0.08,
+        "fallowRecoveryPerYear": 0.075
+      }
+    },
+    {
+      "index": 4,
+      "id": "MercantileCrossroads",
+      "climateAnchor": "coastal_lowland_nl",
+      "soilClass": "river_delta_silt",
+      "slopeDeg": 2,
+      "elevM": 12,
+      "arableShare": 0.95,
+      "craftLaborShare": 0.62,
+      "hubEndowments": [
+        1.05,
+        1.04,
+        1.18,
+        1.15,
+        1.05
+      ],
+      "invEq": [
+        1.04,
+        1.02,
+        1.06,
+        1.08,
+        1.08,
+        1.05,
+        1.02
+      ],
+      "calEq": 1.12,
+      "morEq": 0.97,
+      "droughtSens": 0.82,
+      "winterSens": 0.84,
+      "siegeWear": 1.08,
+      "convoyExp": 1.14,
+      "hoardSens": 1.06,
+      "debaseSens": 1.38,
+      "importReliance": [
+        0.22,
+        0.2,
+        0.26,
+        0.16,
+        0.12,
+        0.26,
+        0.14
+      ],
+      "foodDemandScale": 1,
+      "ammoBurnScale": 0.92,
+      "fuelScale": 0.96,
+      "empiricalClimate": {
+        "t2mAnnC": 10.27,
+        "precipMmYr": 800.9,
+        "gdd5": 2099.7,
+        "frostFreeDays": 300,
+        "moistureIndex": 0.9891
+      },
+      "empiricalSoil": {
+        "baseFertility": 0.776,
+        "waterRetention": 1.1999,
+        "depletionPerHarvest": 0.05,
+        "fallowRecoveryPerYear": 0.15
+      }
+    }
+  ],
+  "monetaryRegimes": [
+    {
+      "inflationDriftPerYr": 0,
+      "shockPassThroughMult": 0.78,
+      "spikeAsymmetryMult": 1.28,
+      "stickyDecayMult": 1.32,
+      "hoardingAmplifier": 1.35,
+      "crossCommodityCouplingMult": 0.72,
+      "calibrationBasis": "Zero nominal debasement; localized physical scarcity & storage friction",
+      "debasePassThrough": 0.04,
+      "tradeFrictionMult": 1.42,
+      "index": 0,
+      "id": "Barter"
+    },
+    {
+      "inflationDriftPerYr": 0.022115,
+      "shockPassThroughMult": 1,
+      "spikeAsymmetryMult": 1,
+      "stickyDecayMult": 1,
+      "hoardingAmplifier": 1,
+      "crossCommodityCouplingMult": 1,
+      "calibrationBasis": "Pre-1971 metallic anchor drift (2.21%/yr) & WB Silver monthly vol (0.072)",
+      "debasePassThrough": 0.32,
+      "tradeFrictionMult": 1,
+      "index": 1,
+      "id": "SilverCoinage"
+    },
+    {
+      "inflationDriftPerYr": 0.3489,
+      "shockPassThroughMult": 1.42,
+      "spikeAsymmetryMult": 1.38,
+      "stickyDecayMult": 1.55,
+      "hoardingAmplifier": 1.58,
+      "crossCommodityCouplingMult": 1.26,
+      "calibrationBasis": "Post-1971 MUV drift (2.81%/yr) + OWID CPI >=20% median (34.89%)",
+      "debasePassThrough": 1.32,
+      "tradeFrictionMult": 0.84,
+      "index": 2,
+      "id": "CreditDebasement"
+    }
+  ],
+  "stoichiometryAnchor": {
+    "bakeryRationsPerGrain": 1.2,
+    "armoryIronPerAmmo": 1,
+    "armoryTimberPerAmmo": 1,
+    "granaryFlourPerGrain": 1,
+    "granaryMillingReserveGrain": 10,
+    "hubMinOperatingIntegrity": 0.1,
+    "linearScalingLaw": "Integrity * Workers * ResourceYieldMult * dt"
+  },
+  "generatedUtc": "2026-12-16T20:55:54Z"
+}

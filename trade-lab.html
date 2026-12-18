@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECOTWIN · TRADE LAB · Strategic Trade Network Workbench (ETW4)</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309111b'/%3E%3Cpolygon points='16,4 28,11 28,21 16,28 4,21 4,11' fill='none' stroke='%2338bdf8' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%2334d399'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./labs.css" />
+  <script type="text/javascript">
+    if (!/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "zv5i698x2a");
+    }
+  </script>
+</head>
+<body class="trade-lab">
+  <!-- Top Bar: Brand, 3-Lab Nav, Lens Switch, X-Ray, Live ETW3/ETW4 Telemetry, Export -->
+  <header id="lab-top-bar" class="hud-surface">
+    <div class="brand-badge">
+      <span class="brand-dot cyan" aria-hidden="true"></span>
+      <span class="brand-title">ECOTWIN</span>
+      <span class="brand-sep" aria-hidden="true">·</span>
+      <span class="brand-sub cyan">TRADE</span>
+    </div>
+
+    <div class="bar-divider" aria-hidden="true"></div>
+
+    <nav id="lab-nav" class="pill-group" aria-label="EcoTwin Labs Navigation">
+      <a href="./index.html" class="pill-btn nav-link active" aria-current="page">Trade</a>
+      <a href="./crisis-lab.html" class="pill-btn nav-link">Crisis</a>
+      <a href="./cliff-lab.html" class="pill-btn nav-link">Cliffs</a>
+    </nav>
+
+    <div class="bar-divider" aria-hidden="true"></div>
+
+    <!-- Mutually Exclusive Lens Switch: Command (Action) vs Atlas (Read-Only Analytics) -->
+    <div id="lens-group" class="pill-group" role="group" aria-label="Workbench Lens">
+      <button type="button" id="btn-lens-command" class="pill-btn active" data-lens="command" aria-pressed="true">Command</button>
+      <button type="button" id="btn-lens-atlas" class="pill-btn tone-amber" data-lens="atlas" aria-pressed="false">Atlas</button>
+    </div>
+
+    <!-- 1-Click Smuggler's X-Ray Lens (X hotkey) -->
+    <button type="button" id="btn-xray" class="btn-top-xray" aria-pressed="false" title="Toggle Smuggler's X-Ray Lens (Hotkey: X)">X-Ray</button>
+
+    <div id="trade-telemetry-pill" class="telemetry-pill" aria-live="polite">
+      <span class="telem-item">Trust <strong id="top-trust">--</strong></span>
+      <span class="telem-sep" aria-hidden="true">·</span>
+      <span class="telem-item">Sprd <strong id="top-spread">--×</strong></span>
+      <span class="telem-sep" aria-hidden="true">·</span>
+      <span id="top-regime-pill" class="regime-pill band-0">RESILIENT</span>
+      <span class="telem-sep" aria-hidden="true">·</span>
+      <span class="telem-item telem-hash">E3 <strong id="top-etw3">--------</strong></span>
+      <span class="telem-sep" aria-hidden="true">·</span>
+      <span class="telem-item telem-hash-e4">E4 <strong id="top-etw4">--------</strong></span>
+    </div>
+
+    <button type="button" id="btn-export-trade" class="btn-top-export" title="Open inline EcoTwin.TradeSnapshot.v1 JSON drawer">Export</button>
+  </header>
+
+  <!-- Inline Non-Blocking EcoTwin.TradeSnapshot.v1 Drawer -->
+  <section id="snapshot-drawer" class="trade-snapshot-drawer" aria-label="TradeSnapshot.v1 JSON Export Drawer" hidden>
+    <div class="trade-drawer-head">
+      <span class="trade-drawer-title" id="snapshot-drawer-title">EcoTwin.TradeSnapshot.v1 · ETW3 / ETW4</span>
+      <div class="trade-drawer-actions">
+        <button type="button" id="btn-copy-snapshot" class="mini-btn">Copy JSON</button>
+        <button type="button" id="btn-download-snapshot" class="mini-btn">Download</button>
+        <button type="button" id="btn-close-snapshot" class="mini-btn">Close</button>
+      </div>
+    </div>
+    <pre id="snapshot-json" class="trade-drawer-pre"></pre>
+    <div id="snapshot-status" class="trade-drawer-status" aria-live="polite">Ready · Copy or download EcoTwin.TradeSnapshot.v1</div>
+  </section>
+
+  <!-- Main Workbench Shell -->
+  <main id="lab-shell">
+    <!-- Left Compact Control Rail (228px @ 1440 / 208px @ 1280, zero vertical scroll overflow) -->
+    <aside id="lab-controls" class="hud-surface" aria-label="Trade Network Controls">
+      <!-- 1. Scale & Topology -->
+      <section class="ctrl-section">
+        <div class="section-header">
+          <span class="section-label">SCALE &amp; TOPOLOGY</span>
+          <span class="section-meta" id="ctrl-graph-meta">N=32 · E=52</span>
+        </div>
+        <div id="scale-group" class="seg-row seg-row-3" role="group" aria-label="Network Scale">
+          <button type="button" class="seg-btn emerald" data-scale="0" aria-pressed="false">12 Reg</button>
+          <button type="button" class="seg-btn emerald active" data-scale="1" aria-pressed="true">32 Prov</button>
+          <button type="button" class="seg-btn emerald" data-scale="2" aria-pressed="false">64 Cont</button>
+        </div>
+        <div id="topology-group" class="seg-row seg-row-2" role="group" aria-label="Network Topology">
+          <button type="button" class="seg-btn" data-topo="0" aria-pressed="false">Fjord</button>
+          <button type="button" class="seg-btn active" data-topo="1" aria-pressed="true">River</button>
+          <button type="button" class="seg-btn" data-topo="2" aria-pressed="false">Highland</button>
+          <button type="button" class="seg-btn" data-topo="3" aria-pressed="false">Mesh</button>
+        </div>
+      </section>
+
+      <!-- 2. Era & Monetary -->
+      <section class="ctrl-section">
+        <div class="section-header">
+          <span class="section-label">ERA &amp; MONETARY</span>
+          <span class="section-meta" id="ctrl-slice-tag">s=7</span>
+        </div>
+        <div id="era-group" class="seg-row seg-row-2" role="group" aria-label="Transport Era">
+          <button type="button" class="seg-btn amber" data-era="0" aria-pressed="false">Frontier</button>
+          <button type="button" class="seg-btn amber" data-era="1" aria-pressed="false">Road&amp;Sail</button>
+          <button type="button" class="seg-btn amber active" data-era="2" aria-pressed="true">Rail</button>
+          <button type="button" class="seg-btn amber" data-era="3" aria-pressed="false">Modern</button>
+        </div>
+        <div id="monetary-group" class="seg-row seg-row-3" role="group" aria-label="Monetary Regime">
+          <button type="button" class="seg-btn" data-monetary="0" aria-pressed="false">Barter</button>
+          <button type="button" class="seg-btn active" data-monetary="1" aria-pressed="true">Silver</button>
+          <button type="button" class="seg-btn rose" data-monetary="2" aria-pressed="false">Credit</button>
+        </div>
+      </section>
+
+      <!-- 3. Phase 6b Strategic Levers (Climate, Season Cycle, Envoy, Sig Towers, Debt-Trap, X-Ray) -->
+      <section class="ctrl-section">
+        <div class="section-header">
+          <span class="section-label">STRATEGIC LEVERS</span>
+          <span class="section-meta" id="ctrl-season-meta">Jul · Temp</span>
+        </div>
+        <div id="climate-group" class="seg-row seg-row-4" role="group" aria-label="Climate Zone">
+          <button type="button" class="seg-btn active" data-climate="0" aria-pressed="true">Temp</button>
+          <button type="button" class="seg-btn" data-climate="1" aria-pressed="false">Boreal</button>
+          <button type="button" class="seg-btn" data-climate="2" aria-pressed="false">Alpine</button>
+          <button type="button" class="seg-btn" data-climate="3" aria-pressed="false">Coast</button>
+        </div>
+        <div class="season-scrub-row">
+          <span class="season-month-tag" id="val-month">Jul</span>
+          <input type="range" id="slider-month" class="cyan" min="0" max="11" step="1" value="6" aria-label="Season Month" />
+          <button type="button" id="btn-season-cycle" class="mini-btn" aria-pressed="false" title="Auto-cycle 12-month seasonal topology">Cycle</button>
+        </div>
+        <div class="seg-row seg-row-2" role="group" aria-label="Strategic Actions">
+          <button type="button" id="btn-envoy" class="seg-btn emerald" aria-pressed="false">Envoy</button>
+          <button type="button" id="btn-towers" class="seg-btn" aria-pressed="false">Sig Towers</button>
+          <button type="button" id="btn-debt-trap" class="seg-btn rose" aria-pressed="false">Debt-Trap</button>
+          <button type="button" id="btn-xray-rail" class="seg-btn rose" aria-pressed="false">X-Ray</button>
+        </div>
+      </section>
+
+      <!-- 4. Pillar 11 Historical Corridors -->
+      <section class="ctrl-section">
+        <div class="section-header">
+          <span class="section-label">CORRIDOR PRESET</span>
+          <button type="button" id="btn-clear-preset" class="mini-btn" title="Return to live custom network">Custom</button>
+        </div>
+        <select id="select-corridor" class="lab-select" aria-label="Historical Trade Corridor Preset">
+          <option value="">Live Custom Network</option>
+        </select>
+      </section>
+
+      <!-- 5. Shock Toggles (2x3 Ultra-Compact Grid) -->
+      <section class="ctrl-section">
+        <div class="section-header">
+          <span class="section-label">SHOCK TOGGLES</span>
+          <span class="section-meta" id="ctrl-shock-norm">‖u‖ 0.00</span>
+        </div>
+        <div id="shock-toggle-grid" class="trade-shock-grid" role="group" aria-label="Trade Disruption Toggles">
+          <button type="button" class="trade-shock-btn" data-shock="0" aria-pressed="false">
+            <span class="shock-lbl">Embargo</span><span class="shock-num" id="sval-0">0.0</span>
+          </button>
+          <button type="button" class="trade-shock-btn warn" data-shock="1" aria-pressed="false">
+            <span class="shock-lbl">Tariff</span><span class="shock-num" id="sval-1">0.0</span>
+          </button>
+          <button type="button" class="trade-shock-btn" data-shock="2" aria-pressed="false">
+            <span class="shock-lbl">Betray</span><span class="shock-num" id="sval-2">0.0</span>
+          </button>
+          <button type="button" class="trade-shock-btn" data-shock="3" aria-pressed="false">
+            <span class="shock-lbl">Rail Cut</span><span class="shock-num" id="sval-3">0.0</span>
+          </button>
+          <button type="button" class="trade-shock-btn warn" data-shock="4" aria-pressed="false">
+            <span class="shock-lbl">Riv Dry</span><span class="shock-num" id="sval-4">0.0</span>
+          </button>
+          <button type="button" class="trade-shock-btn" data-shock="5" aria-pressed="false">
+            <span class="shock-lbl">Blockade</span><span class="shock-num" id="sval-5">0.0</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. Corridor Physics & Weather -->
+      <section class="ctrl-section">
+        <div class="section-header">
+          <span class="section-label">CORRIDOR &amp; WEATHER</span>
+          <span class="section-meta" id="ctrl-mode-meta">RailTrunk</span>
+        </div>
+        <div class="slider-list">
+          <label class="slider-row" for="slider-dist">
+            <span class="slider-name">Dist</span>
+            <input type="range" id="slider-dist" class="cyan" min="5" max="1200" step="5" value="220" />
+            <span class="slider-val" id="val-dist">220km</span>
+          </label>
+          <label class="slider-row" for="slider-slope">
+            <span class="slider-name">Slope</span>
+            <input type="range" id="slider-slope" class="amber" min="0" max="35" step="0.5" value="2.0" />
+            <span class="slider-val" id="val-slope">2.0°</span>
+          </label>
+          <label class="slider-row" for="slider-enforce">
+            <span class="slider-name">Enforce</span>
+            <input type="range" id="slider-enforce" class="rose" min="0" max="1" step="0.02" value="0.45" />
+            <span class="slider-val" id="val-enforce">0.45</span>
+          </label>
+        </div>
+        <div id="weather-group" class="seg-row seg-row-4" role="group" aria-label="Weather Regime">
+          <button type="button" class="seg-btn active" data-weather="0" aria-pressed="true">Dry</button>
+          <button type="button" class="seg-btn amber" data-weather="1" aria-pressed="false">Rain</button>
+          <button type="button" class="seg-btn" data-weather="2" aria-pressed="false">Snow</button>
+          <button type="button" class="seg-btn rose" data-weather="3" aria-pressed="false">Storm</button>
+        </div>
+      </section>
+
+      <!-- 7. Playback & Compact Telemetry -->
+      <section class="ctrl-section">
+        <div class="section-header">
+          <span class="section-label">SIMULATION</span>
+          <span class="section-meta" id="ctrl-tick-meta">t=10/30</span>
+        </div>
+        <div class="seg-row seg-row-3">
+          <button type="button" id="btn-play" class="btn btn-primary">Play</button>
+          <button type="button" id="btn-step" class="btn">Step</button>
+          <button type="button" id="btn-reset" class="btn">Reset</button>
+        </div>
+        <div class="readout-strip" aria-live="polite">
+          <div class="readout-line">
+            <span>Sprd / Smug</span>
+            <strong id="readout-spread" class="amber">--× · --%</strong>
+          </div>
+          <div class="readout-line">
+            <span>EffTrust / Cr</span>
+            <strong id="readout-trust" class="emerald">-- · --×</strong>
+          </div>
+          <div class="readout-line">
+            <span>Lag / Cuts</span>
+            <strong id="readout-cuts" class="cyan">--t · 0/0</strong>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Main Visualization Stage: Two Mutually Exclusive Lenses (Command vs Atlas) -->
+    <section id="lab-stage" class="stage-trade-v2" aria-label="Strategic Trade Network Workbench Stage">
+      <!-- LENS 1: COMMAND (Default Action Lens — >= 70% Hero Map + Ghost Bar + Selection-Driven Inspector) -->
+      <div id="command-view" class="trade-lens-view command-view">
+        <!-- Left Hero Column: Map Canvas + Counterfactual Ghost Timeline Bar -->
+        <div class="cmd-map-col">
+          <article class="chart-card hud-surface cmd-map-card">
+            <div class="chart-header">
+              <div class="chart-title-wrap">
+                <span class="chart-title">STRATEGIC TRADE NETWORK</span>
+                <span class="chart-sub" id="panelA-sub">32 River · Rail · Jul · Temp</span>
+              </div>
+              <span class="chart-sub" id="panelA-kpi">Spine 0 · Tolls 0 · Lag 0.0t</span>
+            </div>
+            <div class="canvas-wrap interactive">
+              <canvas id="canvas-network" aria-label="Interactive Multi-Scale Strategic Trade Network Map"></canvas>
+              <!-- Strictly Neutral Spatial/Identity Hover Tooltip (Max 2 Lines, Zero Spoilers) -->
+              <div id="network-tooltip" class="trade-net-tooltip" hidden></div>
+              <!-- Floating Camera Zoom Controls (Top-Right) -->
+              <div class="map-zoom-controls" role="group" aria-label="Map Camera Controls">
+                <button type="button" id="btn-zoom-in" class="zoom-btn" title="Zoom In">+</button>
+                <button type="button" id="btn-zoom-out" class="zoom-btn" title="Zoom Out">−</button>
+                <button type="button" id="btn-zoom-reset" class="zoom-btn zoom-reset" title="Reset Camera (Double-Click Map)">1.0×</button>
+              </div>
+              <!-- Active Mechanic Legend Chips (Bottom-Left) -->
+              <div id="map-mechanic-chips" class="map-mechanic-chips" aria-live="polite"></div>
+            </div>
+          </article>
+
+          <!-- Counterfactual Ghost Timeline Bar (~76px height) -->
+          <div id="ghost-bar" class="hud-surface ghost-bar" aria-label="Counterfactual Ghost Timeline Scrubber">
+            <div class="ghost-controls-col">
+              <div class="ghost-btn-row">
+                <button type="button" id="btn-fork-ghost" class="mini-btn ghost-fork-btn" title="Clone StrategicNetworkKernel baseline to compare counterfactual policies">Fork Ghost</button>
+                <button type="button" id="btn-clear-ghost" class="mini-btn" disabled>Clear</button>
+                <span class="ghost-tick-readout" id="ghost-tick-readout">t=10/30</span>
+              </div>
+              <div class="ghost-delta-chip" id="ghost-delta-chip" aria-live="polite">Live baseline · Fork to compare</div>
+            </div>
+            <div class="ghost-spark-col">
+              <canvas id="canvas-ghost-timeline" aria-label="Live vs Ghost Counterfactual 30-Step Divergence Sparkline"></canvas>
+              <input type="range" id="slider-timeline" class="ghost-scrubber" min="0" max="30" step="1" value="10" aria-label="Timeline Tick Scrubber" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Selection-Driven Inspector (ONLY 2 Focused Chart Cards) -->
+        <aside id="command-inspector" class="cmd-inspector" aria-label="Selection-Driven Strategic Inspector">
+          <div class="hud-surface inspector-head-card">
+            <div class="inspector-title-row">
+              <span class="inspector-badge" id="inspector-badge">REGIONAL PULSE</span>
+              <button type="button" id="btn-clear-selection" class="mini-btn" hidden>Clear</button>
+            </div>
+            <div id="inspector-meta-chips" class="inspector-meta-chips"></div>
+            <div id="inspector-actions" class="inspector-actions" hidden>
+              <button type="button" id="btn-inspector-primary" class="seg-btn rose">Toggle Action</button>
+              <button type="button" id="btn-inspector-focus" class="seg-btn">Focus View</button>
+            </div>
+          </div>
+
+          <article id="inspector-card-1" class="chart-card hud-surface inspector-chart-card">
+            <div class="chart-header">
+              <div class="chart-title-wrap">
+                <span class="chart-title" id="insp1-title">CONTAGION &amp; GHOST</span>
+                <span class="chart-sub" id="insp1-sub">t=0..30</span>
+              </div>
+              <span class="chart-sub" id="insp1-kpi">--</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-inspector-1" aria-label="Primary Selection Analytical Chart"></canvas>
+            </div>
+            <div class="inspector-foot" id="insp1-foot">--</div>
+          </article>
+
+          <article id="inspector-card-2" class="chart-card hud-surface inspector-chart-card">
+            <div class="chart-header">
+              <div class="chart-title-wrap">
+                <span class="chart-title" id="insp2-title">SEASONAL REWIRING</span>
+                <span class="chart-sub" id="insp2-sub">Jan..Dec</span>
+              </div>
+              <span class="chart-sub" id="insp2-kpi">--</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-inspector-2" aria-label="Secondary Selection Analytical Chart"></canvas>
+            </div>
+            <div class="inspector-foot" id="insp2-foot">--</div>
+          </article>
+        </aside>
+      </div>
+
+      <!-- LENS 2: ATLAS (Read-Only 3x2 Full Analytical Dashboard — Zero Action Buttons) -->
+      <div id="atlas-view" class="trade-lens-view atlas-view" aria-label="Atlas Read-Only Strategic Analytics Dashboard" hidden>
+        <article class="chart-card hud-surface">
+          <div class="chart-header">
+            <div class="chart-title-wrap">
+              <span class="chart-title">10-MODE COST × DIST FRONTIER</span>
+              <span class="chart-sub" id="atlas-sub-frontier">5..1200 km</span>
+            </div>
+            <span class="chart-sub" id="atlas-kpi-frontier">--</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="atlas-canvas-frontier" aria-label="10-Mode Cost vs Distance Frontier"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card hud-surface">
+          <div class="chart-header">
+            <div class="chart-title-wrap">
+              <span class="chart-title">10×10 TRANSSHIPMENT</span>
+              <span class="chart-sub" id="atlas-sub-transship">$/t</span>
+            </div>
+            <span class="chart-sub" id="atlas-kpi-transship">--</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="atlas-canvas-transship" aria-label="10x10 Break-of-Bulk Transshipment Penalty Heatmap"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card hud-surface">
+          <div class="chart-header">
+            <div class="chart-title-wrap">
+              <span class="chart-title">32×32 COLLAPSE CLIFF MAP</span>
+              <span class="chart-sub" id="atlas-sub-cliff">Cut × Partner</span>
+            </div>
+            <span class="chart-sub" id="atlas-kpi-cliff">--</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="atlas-canvas-cliff" aria-label="32x32 Multi-Scale Collapse Cliff Heatmap"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card hud-surface">
+          <div class="chart-header">
+            <div class="chart-title-wrap">
+              <span class="chart-title">INFRA ROI VS FRAGILITY</span>
+              <span class="chart-sub" id="atlas-sub-roi">Pareto</span>
+            </div>
+            <span class="chart-sub" id="atlas-kpi-roi">p_cut* 42.3%</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="atlas-canvas-roi" aria-label="Wave 2C Infrastructure ROI vs Wartime Fragility Pareto"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card hud-surface">
+          <div class="chart-header">
+            <div class="chart-title-wrap">
+              <span class="chart-title">12-MONTH SEASONAL REWIRING</span>
+              <span class="chart-sub" id="atlas-sub-seasonal">Ice-Road &amp; Mud</span>
+            </div>
+            <span class="chart-sub" id="atlas-kpi-seasonal">--</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="atlas-canvas-seasonal" aria-label="12-Month Seasonal Ice-Road and Mud Topology Curve"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card hud-surface">
+          <div class="chart-header">
+            <div class="chart-title-wrap">
+              <span class="chart-title">HYSTERESIS &amp; CONTAGION</span>
+              <span class="chart-sub" id="atlas-sub-hysteresis">0.42+Envoy</span>
+            </div>
+            <span class="chart-sub" id="atlas-kpi-hysteresis">--</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="atlas-canvas-hysteresis" aria-label="Trust Hysteresis with Envoy Speedup and Contagion Overlay"></canvas>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/tradeLabApp.js"></script>
+  <script src="./js/publicTelemetry.js" defer></script>
+</body>
+</html>
