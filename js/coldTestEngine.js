@@ -59,9 +59,9 @@ export const CASE_DEFS = {
     deepLinkHref: './crisis-lab.html',
     deepLinkLabel: 'Crisis Lab ↗',
     reveal: {
-      seriesLabel: 'Actual · Iron Ore (2010–18)',
-      shortScore: 'r 0.939 · Q24–28 crash exact',
-      postMortem: 'Hit: Q24–28 crash nearly exact (65.7 vs 66.8, r=0.939) · Miss: 2013 restock (210) & 2016–17 stimulus turn (121) — missing Reaction-Function brick.',
+      seriesLabel: 'Actual · Iron Ore (2009Q1–2017Q4)',
+      shortScore: 'r 0.939 · End 64/93 · Low 58/67',
+      postMortem: 'Hit: Q24–28 crash (65.7 vs 66.8, r=0.939) · Misses: Q17 154 vs 210, Low 58.1 vs 66.8, End 64.2 vs 92.5 — missing Reaction-Function brick.',
       actuals: [
         [13, 200.5], [14, 197.27], [15, 157.99], [16, 171.17], [17, 209.74], [18, 177.32],
         [19, 187.79], [20, 190.74], [21, 170.3], [22, 145.16], [23, 129.58], [24, 105.76],

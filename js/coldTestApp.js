@@ -549,6 +549,8 @@ class ColdTestApp {
     const ctx = this.ctx;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
 
     const def = CASE_DEFS[this.activeCase];
     const sealed = this.rt.sealed[this.activeCase];
