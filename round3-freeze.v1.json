@@ -1,0 +1,56 @@
+{
+  "schema": "EcoTwin.Round3FreezeReceipt.v1",
+  "purpose": "Public pre-Round-3 cryptographic freeze receipt (independently verifiable via GitHub commit timestamp before Round 3 evidence bundles or 2027 live targets are received).",
+  "frozenUtc": "2026-12-19T00:19:32.194Z",
+  "stackFreezeSha256": "e1b002ba6752abf6bc656604f13c8a86306b70af5dd78bfe0e94c2812c9df90a",
+  "kernelCount": 9,
+  "totalKernelBytes": 461056,
+  "kernels": {
+    "ETLG0001": {
+      "byteLength": 27632,
+      "sha256": "e9820e923e9e279d40663dff2c5733d157d660d41349e4b845e163b2ea358dbe"
+    },
+    "ETSC0001": {
+      "byteLength": 85504,
+      "sha256": "67b576077d8c65c3bc5b83c61441b0f32d008e4b46894b6241164ecf22404d56"
+    },
+    "ETMC0001": {
+      "byteLength": 45552,
+      "sha256": "1e94ecb913addbfaa9417b00815510eb79eb22cf54714a97d37f04f0071195b0"
+    },
+    "ETTN0001": {
+      "byteLength": 35808,
+      "sha256": "fba1bfc46e7e6561ce071f0974d44561c63a124e598611cbd83b86cd5739c7ee"
+    },
+    "ETSN0001": {
+      "byteLength": 28736,
+      "sha256": "798e5c85ac580409640dd7d04a1f1a7b6a8e124cba2f21f120b8715c2c007700"
+    },
+    "ETCV0001": {
+      "byteLength": 59456,
+      "sha256": "e913e3ff36f7cb9410b14a3bd0d30d5b8e2fb5246ed86e51adbdf45e4ee672f2"
+    },
+    "ETRB0001": {
+      "byteLength": 59456,
+      "sha256": "e540967ebcee3e9eb17704dfddccb77351886e7c227525f0477b1c978f7c23f5"
+    },
+    "ETPE0001": {
+      "byteLength": 59456,
+      "sha256": "56bebd167709a2f615801a1f6964c2a88d1bc16a357e90996cefb85c52a742aa"
+    },
+    "ETRF0001": {
+      "byteLength": 59456,
+      "sha256": "4cfb5c270413b4626a621525e940186f21e225e0ac294370c6acbfa97cf886d5"
+    }
+  },
+  "calibratedRunner": {
+    "module": "round3_engine_frozen.mjs",
+    "byteLength": 12209,
+    "sha256": "9a590ca12546d9c1e6c250af0447e038da38e3c601cc5d15fba859213b574284",
+    "preRound3Calibrations": [
+      "Regime-dependent 80% confidence bands: exact z80*sigma_obs*sqrt(dt) on sub-critical/random-walk regimes, tighter bands on calm asset-light plateaus, wider asymmetric jump-diffusion bands on recurrent physical/biological shock regimes.",
+      "Replacement-lag input-floor stickiness (tau_rebuild): fast biological/perishable rebuilds (<= 6 mo) clear toward marginal cost (~0.25 stickiness) vs slow capex/mining/housing cycles (>= 24 mo, ~0.85 inertia).",
+      "Post-peak seasonal echo decay: preserves first-cycle seasonal/holiday amplitude before smoothly maturing."
+    ]
+  }
+}
